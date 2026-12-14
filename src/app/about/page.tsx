@@ -1,0 +1,173 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { literaryCollections } from "@/data/writings";
+import { SectionDivider } from "@/components/SectionDivider";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: `Learn about ${siteConfig.name} — writer, reader, and literary observer. Explore her biography, literary interests, and collected works.`,
+  alternates: {
+    canonical: getCanonicalUrl("/about/"),
+  },
+};
+
+export default function AboutPage() {
+  const profileJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: getCanonicalUrl("/about/"),
+    name: `About ${siteConfig.name}`,
+    mainEntity: {
+      "@id": `${siteConfig.url}/#person`,
+    },
+    isPartOf: {
+      "@id": `${siteConfig.url}/#website`,
+    },
+  };
+
+  return (
+    <>
+      <JsonLd data={profileJsonLd} />
+
+      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex items-center gap-2 text-xs tracking-[0.14em] text-[var(--text-walnut)] uppercase">
+              <li>
+                <Link
+                  href="/"
+                  className="transition-colors hover:text-[var(--accent-gold)]"
+                >
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-[var(--accent-gold)]">
+                /
+              </li>
+              <li aria-current="page" className="text-[var(--accent-burgundy)]">
+                About
+              </li>
+            </ol>
+          </nav>
+
+          <p className="editorial-label text-[var(--accent-burgundy)]">
+            Author Profile
+          </p>
+          <h1 className="mt-4 font-cormorant text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.06] tracking-tight text-[var(--text-charcoal)] text-balance">
+            A Life Among Words
+          </h1>
+          <p className="mt-5 max-w-2xl font-eb-garamond text-xl italic leading-relaxed text-[var(--text-walnut)] text-pretty sm:text-2xl">
+            {siteConfig.name} — {siteConfig.tagline}
+          </p>
+        </div>
+      </section>
+
+      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
+          <div className="lg:col-span-5">
+            <div className="border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-4">
+              <div className="flex aspect-[4/5] flex-col items-center justify-center border border-dashed border-[var(--accent-gold)]/60 bg-[var(--bg-ivory)]/75 p-8 text-center">
+                <span
+                  aria-hidden="true"
+                  className="font-cormorant text-4xl italic text-[var(--accent-gold)]"
+                >
+                  A. J.
+                </span>
+                <p className="mt-4 editorial-label text-[var(--text-walnut)]">
+                  Author Portrait Placeholder
+                </p>
+                <p className="mt-2 max-w-xs text-xs leading-relaxed text-[var(--text-walnut)]/80">
+                  Reserved for a portrait photograph of Avika Jugran.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 border border-[var(--border-stone)] bg-[var(--bg-parchment)]/50 p-6">
+              <h2 className="editorial-label text-[var(--accent-burgundy)]">
+                Correspondence &amp; Inquiries
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-walnut)]">
+                For literary correspondence or editorial inquiries:
+              </p>
+              <p className="mt-2">
+                <a
+                  href={`mailto:${siteConfig.author.email}`}
+                  className="editorial-link text-sm font-medium text-[var(--text-charcoal)] hover:text-[var(--accent-gold)]"
+                >
+                  {siteConfig.author.email}
+                </a>
+              </p>
+              <p className="mt-1 text-xs text-[var(--text-walnut)]/75">
+                (Placeholder email — update in site configuration when ready.)
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="max-w-prose space-y-6 text-base leading-relaxed text-[var(--text-walnut)] text-pretty">
+              <h2 className="font-playfair text-2xl font-medium text-[var(--text-charcoal)] sm:text-3xl">
+                Introduction
+              </h2>
+              <p>
+                <strong className="font-medium text-[var(--text-charcoal)]">
+                  Avika Jugran
+                </strong>{" "}
+                is a writer, reader, and literary observer whose work explores
+                poetry, narrative prose, essays, and the quiet ideas that shape
+                human experience.
+              </p>
+              <p>
+                This digital archive is designed as a quiet, enduring study —
+                a place where finished manuscripts, verse, short fiction, and
+                reading notes can live without distraction.
+              </p>
+
+              <div className="py-2">
+                <SectionDivider />
+              </div>
+
+              <h2 className="font-playfair text-2xl font-medium text-[var(--text-charcoal)] sm:text-3xl">
+                Biographical Note (Placeholder)
+              </h2>
+              <p>
+                <em>
+                  Placeholder section: Reserved for Avika Jugran&rsquo;s
+                  personal biography, academic background, literary influences,
+                  and current writing projects.
+                </em>
+              </p>
+            </div>
+
+            <div className="mt-12 border-t border-[var(--border-stone)] pt-10">
+              <h2 className="editorial-label text-[var(--accent-slate)]">
+                Explore the Archive
+              </h2>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+                {literaryCollections.map((collection) => (
+                  <li key={collection.slug}>
+                    <Link
+                      href={collection.href}
+                      className="flex items-center justify-between border border-[var(--border-stone)] px-5 py-4 transition-colors hover:border-[var(--accent-gold)] hover:bg-[var(--bg-parchment)]/50"
+                    >
+                      <span className="font-cormorant text-xl font-medium text-[var(--text-charcoal)]">
+                        {collection.romanNumeral}. {collection.title}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-xs text-[var(--accent-gold)]"
+                      >
+                        &rarr;
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

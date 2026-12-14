@@ -1,0 +1,140 @@
+import type { Metadata } from "next";
+import {
+  Cormorant_Garamond,
+  EB_Garamond,
+  Inter,
+  Playfair_Display,
+} from "next/font/google";
+import "./globals.css";
+import { siteConfig } from "@/config/site";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd } from "@/components/JsonLd";
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `${siteConfig.name} — Writer, Reader & Literary Observer`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  authors: [{ name: siteConfig.author.name, url: siteConfig.url }],
+  creator: siteConfig.author.name,
+  publisher: siteConfig.author.name,
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — Writer, Reader & Literary Observer`,
+    description: siteConfig.description,
+    images: [
+      {
+        url: "/images/hero-library.jpg",
+        width: 1200,
+        height: 1600,
+        alt: "Historic Gothic college library reading desk with leather-bound books and open manuscript",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — Writer, Reader & Literary Observer`,
+    description: siteConfig.description,
+    images: ["/images/hero-library.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  const personAndWebsiteJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${siteConfig.url}/#person`,
+        name: siteConfig.author.name,
+        url: siteConfig.url,
+        description: siteConfig.subtitle,
+        jobTitle: "Writer & Literary Observer",
+        knowsAbout: [
+          "Literature",
+          "Poetry",
+          "Prose",
+          "Essays",
+          "Literary Criticism",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: `${siteConfig.name} — Literary Archive`,
+        description: siteConfig.description,
+        publisher: {
+          "@id": `${siteConfig.url}/#person`,
+        },
+        inLanguage: "en",
+      },
+    ],
+  };
+
+  return (
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${playfair.variable} ${ebGaramond.variable} ${inter.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col bg-[var(--bg-ivory)] text-[var(--text-charcoal)] selection:bg-[var(--accent-burgundy)] selection:text-[var(--bg-ivory)]">
+        <JsonLd data={personAndWebsiteJsonLd} />
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
