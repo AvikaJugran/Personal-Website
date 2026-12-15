@@ -209,6 +209,6 @@ export const literaryCollections: LiteraryCollection[] = [
 
 export const literaryQuotePlaceholder = {
   quote:
-    "“Literary Epigraph Placeholder — A reserved space for a favourite passage or original reflection on language, memory, and the quiet permanence of books.”",
-  attribution: "Epigraph Placeholder — Source to be selected",
+    "“Above all, don't lie to yourself. The man who lies to himself and listens to his own lie comes to a point that he cannot distinguish the truth within him, or around him.”",
+  attribution: "~ Fyodor Dostoevsky, The Brothers Karamazov",
 };

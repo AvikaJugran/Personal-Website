@@ -13,12 +13,12 @@ export const siteConfig = {
     "The literary home of Avika Jugran — writer, reader, and observer. Explore novels, poetry, prose, essays, and a curated reading journal.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://avikajugran.github.io/Personal-Website",
+    "https://avikajugran.vercel.app/",
   author: {
     name: "Avika Jugran",
     alternateName: "Avika Jugran",
     role: "Writer, Reader & Literary Observer",
-    email: "contact@avikajugran.example",
+    email: "avikawrites17@gmail.com",
   },
   navItems: [
     { label: "Home", href: "/" },
@@ -30,9 +30,8 @@ export const siteConfig = {
     { label: "About", href: "/about/" },
   ] satisfies NavItem[],
   socialPlaceholders: [
-    { label: "Goodreads (Placeholder)", href: "#social-goodreads" },
     { label: "Substack (Placeholder)", href: "#social-substack" },
-    { label: "Instagram (Placeholder)", href: "#social-instagram" },
+    { label: "Instagram", href: "https://www.instagram.com/blehhavuu/" },
   ],
 } as const;
 

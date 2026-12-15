@@ -55,9 +55,6 @@ export function SiteFooter() {
                 >
                   {siteConfig.author.email}
                 </a>
-                <span className="mt-1 block text-xs text-[var(--text-on-dark-muted)]/70">
-                  (Contact email placeholder)
-                </span>
               </p>
               <div className="pt-3">
                 <p className="editorial-label text-[10px] text-[var(--accent-gold)]/85">

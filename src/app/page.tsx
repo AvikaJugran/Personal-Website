@@ -47,7 +47,7 @@ export default function HomePage() {
                 href="#selected-writings"
                 className="inline-flex min-h-12 items-center gap-3 border border-[var(--text-charcoal)] bg-[var(--text-charcoal)] px-7 py-3.5 text-xs font-medium tracking-[0.18em] text-[var(--bg-ivory)] uppercase transition-colors duration-200 hover:border-[var(--accent-gold)] hover:bg-[var(--surface-dark)] hover:text-[var(--accent-gold)]"
               >
-                <span>Explore the Writing</span>
+                <span>Explore my Writings</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
 
@@ -64,8 +64,8 @@ export default function HomePage() {
             <figure className="relative border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-3 sm:p-4">
               <div className="relative aspect-[3/4] w-full overflow-hidden border border-[var(--border-stone)]">
                 <Image
-                  src="/images/hero-library.jpg"
-                  alt="A quiet corner of a historic Gothic-windowed library with dark walnut bookshelves, leather-bound volumes, and an open cream-paper manuscript on an oak desk"
+                  src="https://user-cdn.hackclub-assets.com/01a279dd-1718-7cf1-b6c0-9795e0770a5f/863149875_17912744973517742_2598370496840332417_n.webp"
+                  alt=""
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -73,7 +73,7 @@ export default function HomePage() {
                 />
               </div>
               <figcaption className="mt-3 flex items-center justify-between text-[11px] tracking-[0.14em] text-[var(--text-walnut)] uppercase">
-                <span>Plate I — The Reading Table</span>
+                <span>Hieee</span>
                 <span className="text-[var(--accent-gold)]">&#9670;</span>
               </figcaption>
             </figure>
@@ -208,19 +208,14 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
           <div className="lg:col-span-5">
             <div className="border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-4">
-              <div className="flex aspect-[4/5] flex-col items-center justify-center border border-dashed border-[var(--accent-gold)]/60 bg-[var(--bg-ivory)]/70 p-8 text-center">
-                <span
-                  aria-hidden="true"
-                  className="font-cormorant text-3xl italic text-[var(--accent-gold)]"
-                >
-                  A. J.
-                </span>
-                <p className="mt-4 editorial-label text-[var(--text-walnut)]">
-                  Author Portrait Placeholder
-                </p>
-                <p className="mt-2 max-w-xs text-xs leading-relaxed text-[var(--text-walnut)]/80">
-                  Space reserved for a future portrait of Avika Jugran.
-                </p>
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Image
+                  src="https://user-cdn.hackclub-assets.com/01a279dd-1572-7937-b4eb-84f6429576d9/765239707_17900985165517742_352813331981682519_n.jpg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
               </div>
             </div>
           </div>
