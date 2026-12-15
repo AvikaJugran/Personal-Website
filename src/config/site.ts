@@ -29,6 +29,7 @@ export const siteConfig = {
   socialPlaceholders: [
     { label: "Substack", href: "https://substack.com/@avikajugran" },
     { label: "Instagram", href: "https://www.instagram.com/blehhavuu/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/avikajugran/" },
   ],
 } as const;
 
