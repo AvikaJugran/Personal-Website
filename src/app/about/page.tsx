@@ -13,20 +13,61 @@ export const metadata: Metadata = {
   alternates: {
     canonical: getCanonicalUrl("/about/"),
   },
+  openGraph: {
+    title: `About ${siteConfig.name}`,
+    description: `Learn about ${siteConfig.name} — writer, reader, and literary observer.`,
+    url: getCanonicalUrl("/about/"),
+    type: "profile",
+    images: [
+      {
+        url: siteConfig.images.portrait,
+        width: 1200,
+        height: 1500,
+        alt: "Portrait of Avika Jugran",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About ${siteConfig.name}`,
+    description: `Learn about ${siteConfig.name} — writer, reader, and literary observer.`,
+    images: [siteConfig.images.portrait],
+  },
 };
 
 export default function AboutPage() {
   const profileJsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    url: getCanonicalUrl("/about/"),
-    name: `About ${siteConfig.name}`,
-    mainEntity: {
-      "@id": `${siteConfig.url}/#person`,
-    },
-    isPartOf: {
-      "@id": `${siteConfig.url}/#website`,
-    },
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        url: getCanonicalUrl("/about/"),
+        name: `About ${siteConfig.name}`,
+        mainEntity: {
+          "@id": `${siteConfig.url}/#person`,
+        },
+        isPartOf: {
+          "@id": `${siteConfig.url}/#website`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: getCanonicalUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "About",
+            item: getCanonicalUrl("/about/"),
+          },
+        ],
+      },
+    ],
   };
 
   return (

@@ -20,16 +20,37 @@ export function CollectionPageTemplate({
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: `${collection.title} — ${siteConfig.name}`,
-    description: collection.longDescription,
-    url: getCanonicalUrl(collection.href),
-    isPartOf: {
-      "@id": `${siteConfig.url}/#website`,
-    },
-    author: {
-      "@id": `${siteConfig.url}/#person`,
-    },
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `${collection.title} — ${siteConfig.name}`,
+        description: collection.longDescription,
+        url: getCanonicalUrl(collection.href),
+        isPartOf: {
+          "@id": `${siteConfig.url}/#website`,
+        },
+        author: {
+          "@id": `${siteConfig.url}/#person`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: getCanonicalUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: collection.title,
+            item: getCanonicalUrl(collection.href),
+          },
+        ],
+      },
+    ],
   };
 
   return (

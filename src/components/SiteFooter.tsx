@@ -65,6 +65,8 @@ export function SiteFooter() {
                     <li key={social.label}>
                       <a
                         href={social.href}
+                        target="_blank"
+                        rel="me noopener noreferrer"
                         className="text-xs tracking-wide text-[var(--text-on-dark-muted)] transition-colors hover:text-[var(--accent-gold)]"
                       >
                         {social.label}

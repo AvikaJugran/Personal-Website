@@ -1,29 +1,39 @@
 import type { MetadataRoute } from "next";
-import { getCanonicalUrl } from "@/config/site";
+import { getCanonicalUrl, siteConfig } from "@/config/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
-    { path: "/novels/", priority: 0.9, changeFrequency: "monthly" as const },
-    { path: "/poems/", priority: 0.9, changeFrequency: "monthly" as const },
-    { path: "/prose/", priority: 0.9, changeFrequency: "monthly" as const },
-    { path: "/essays/", priority: 0.9, changeFrequency: "monthly" as const },
-    {
-      path: "/reading-journal/",
-      priority: 0.8,
-      changeFrequency: "weekly" as const,
-    },
-    { path: "/about/", priority: 0.9, changeFrequency: "monthly" as const },
-  ];
-
   const lastModified = new Date();
 
-  return routes.map((route) => ({
-    url: getCanonicalUrl(route.path),
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  const routes: MetadataRoute.Sitemap = [
+    {
+      url: getCanonicalUrl("/"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1.0,
+      images: [siteConfig.images.hero, siteConfig.images.aboutPreview],
+    },
+    {
+      url: getCanonicalUrl("/about/"),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [siteConfig.images.portrait],
+    },
+    {
+      url: getCanonicalUrl("/novels/"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: getCanonicalUrl("/poems/"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+  ];
+
+  return routes;
 }

@@ -52,6 +52,14 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.author.name, url: siteConfig.url }],
   creator: siteConfig.author.name,
   publisher: siteConfig.author.name,
+  keywords: [
+    "Avika Jugran",
+    "Avika Jugran writer",
+    "Avika Jugran poetry",
+    "Avika Jugran novels",
+    "You Are the Reason",
+    "literary archive",
+  ],
   openGraph: {
     type: "website",
     locale: "en_GB",
@@ -61,10 +69,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/hero-library.jpg",
+        url: siteConfig.images.hero,
         width: 1200,
         height: 1600,
-        alt: "Historic Gothic college library reading desk with leather-bound books and open manuscript",
+        alt: "Avika Jugran — Writer, reader, and literary observer",
       },
     ],
   },
@@ -72,7 +80,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} — Writer, Reader & Literary Observer`,
     description: siteConfig.description,
-    images: ["/images/hero-library.jpg"],
+    images: [siteConfig.images.hero],
   },
   robots: {
     index: true,
@@ -95,14 +103,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "@id": `${siteConfig.url}/#person`,
         name: siteConfig.author.name,
         url: siteConfig.url,
+        image: siteConfig.images.portrait,
+        email: `mailto:${siteConfig.author.email}`,
         description: siteConfig.subtitle,
         jobTitle: "Writer & Literary Observer",
+        sameAs: siteConfig.socialPlaceholders.map((s) => s.href),
         knowsAbout: [
           "Literature",
           "Poetry",
-          "Prose",
-          "Essays",
-          "Literary Criticism",
+          "Novels",
+          "Creative Writing",
         ],
       },
       {

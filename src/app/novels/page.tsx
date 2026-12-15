@@ -11,6 +11,25 @@ export const metadata: Metadata = {
   alternates: {
     canonical: getCanonicalUrl(collection.href),
   },
+  openGraph: {
+    title: `${collection.title} | ${siteConfig.name}`,
+    description: `${collection.longDescription} Published on ${siteConfig.name}'s official literary archive.`,
+    url: getCanonicalUrl(collection.href),
+    images: [
+      {
+        url: siteConfig.images.hero,
+        width: 1200,
+        height: 1600,
+        alt: `${collection.title} by ${siteConfig.name}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${collection.title} | ${siteConfig.name}`,
+    description: `${collection.longDescription} Published on ${siteConfig.name}'s official literary archive.`,
+    images: [siteConfig.images.hero],
+  },
 };
 
 export default function NovelsPage() {

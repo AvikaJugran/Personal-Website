@@ -15,6 +15,25 @@ export const metadata: Metadata = {
   alternates: {
     canonical: getCanonicalUrl("/"),
   },
+  openGraph: {
+    title: `${siteConfig.name} — Writer. Reader. Observer.`,
+    description: siteConfig.description,
+    url: getCanonicalUrl("/"),
+    images: [
+      {
+        url: siteConfig.images.hero,
+        width: 1200,
+        height: 1600,
+        alt: "Avika Jugran — Writer, reader, and literary observer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — Writer. Reader. Observer.`,
+    description: siteConfig.description,
+    images: [siteConfig.images.hero],
+  },
 };
 
 export default function HomePage() {
@@ -64,8 +83,8 @@ export default function HomePage() {
             <figure className="relative border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-3 sm:p-4">
               <div className="relative aspect-[3/4] w-full overflow-hidden border border-[var(--border-stone)]">
                 <Image
-                  src="https://user-cdn.hackclub-assets.com/01a279dd-1718-7cf1-b6c0-9795e0770a5f/863149875_17912744973517742_2598370496840332417_n.webp"
-                  alt=""
+                  src={siteConfig.images.hero}
+                  alt="Avika Jugran — Writer, reader, and literary observer"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -97,7 +116,7 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
-              My favourite pieces I'm proud to feature
+              My favourite pieces I&rsquo;m proud to feature
             </p>
           </div>
 
@@ -158,8 +177,8 @@ export default function HomePage() {
               Literary Collections
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--text-walnut)] text-pretty">
-              Five rooms of the archive — each dedicated to a distinct form of
-              writing, reflection, and sustained reading.
+              Dedicated rooms of the archive — each devoted to a distinct form
+              of writing, reflection, and sustained reading.
             </p>
           </div>
 
@@ -209,8 +228,8 @@ export default function HomePage() {
             <div className="border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-4">
               <div className="relative aspect-[4/5] overflow-hidden">
                 <Image
-                  src="https://user-cdn.hackclub-assets.com/01a279dd-1572-7937-b4eb-84f6429576d9/765239707_17900985165517742_352813331981682519_n.jpg"
-                  alt=""
+                  src={siteConfig.images.aboutPreview}
+                  alt="Portrait of writer Avika Jugran"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
