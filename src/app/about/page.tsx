@@ -115,10 +115,6 @@ export default function AboutPage() {
                   {siteConfig.author.email}
                 </a>
               </p>
-
-              <p className="mt-1 text-xs text-[var(--text-walnut)]/75">
-                avikawrites17@gmail.com
-              </p>
             </div>
           </div>
 
