@@ -97,8 +97,7 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
-              Editorial placeholders prepared for Avika Jugran&rsquo;s upcoming
-              essays, poems, prose, and reading notes.
+              My favourite pieces I'm proud to feature
             </p>
           </div>
 
