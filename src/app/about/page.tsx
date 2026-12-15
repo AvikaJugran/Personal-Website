@@ -1,5 +1,7 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
 import { literaryCollections } from "@/data/writings";
 import { SectionDivider } from "@/components/SectionDivider";
@@ -31,6 +33,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={profileJsonLd} />
 
+      {/* Page Header */}
       <section className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
           <nav aria-label="Breadcrumb" className="mb-8">
@@ -43,10 +46,18 @@ export default function AboutPage() {
                   Home
                 </Link>
               </li>
-              <li aria-hidden="true" className="text-[var(--accent-gold)]">
+
+              <li
+                aria-hidden="true"
+                className="text-[var(--accent-gold)]"
+              >
                 /
               </li>
-              <li aria-current="page" className="text-[var(--accent-burgundy)]">
+
+              <li
+                aria-current="page"
+                className="text-[var(--accent-burgundy)]"
+              >
                 About
               </li>
             </ol>
@@ -55,42 +66,47 @@ export default function AboutPage() {
           <p className="editorial-label text-[var(--accent-burgundy)]">
             Author Profile
           </p>
+
           <h1 className="mt-4 font-cormorant text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.06] tracking-tight text-[var(--text-charcoal)] text-balance">
             A Life Among Words
           </h1>
+
           <p className="mt-5 max-w-2xl font-eb-garamond text-xl italic leading-relaxed text-[var(--text-walnut)] text-pretty sm:text-2xl">
             {siteConfig.name} — {siteConfig.tagline}
           </p>
         </div>
       </section>
 
+      {/* Main About Section */}
       <section className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
+
+          {/* Left Column */}
           <div className="lg:col-span-5">
+
+            {/* Profile Image */}
             <div className="border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-4">
-              <div className="flex aspect-[4/5] flex-col items-center justify-center border border-dashed border-[var(--accent-gold)]/60 bg-[var(--bg-ivory)]/75 p-8 text-center">
-                <span
-                  aria-hidden="true"
-                  className="font-cormorant text-4xl italic text-[var(--accent-gold)]"
-                >
-                  A. J.
-                </span>
-                <p className="mt-4 editorial-label text-[var(--text-walnut)]">
-                  Author Portrait Placeholder
-                </p>
-                <p className="mt-2 max-w-xs text-xs leading-relaxed text-[var(--text-walnut)]/80">
-                  Reserved for a portrait photograph of Avika Jugran.
-                </p>
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Image
+                  src="https://user-cdn.hackclub-assets.com/01a27a91-5505-7634-bbd4-43f50478a837/screen_shot_2026-12-15_at_10.07.30_pm.png"
+                  alt="Avika Jugran"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
               </div>
             </div>
 
+            {/* Correspondence */}
             <div className="mt-8 border border-[var(--border-stone)] bg-[var(--bg-parchment)]/50 p-6">
               <h2 className="editorial-label text-[var(--accent-burgundy)]">
                 Correspondence &amp; Inquiries
               </h2>
+
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-walnut)]">
                 For literary correspondence or editorial inquiries:
               </p>
+
               <p className="mt-2">
                 <a
                   href={`mailto:${siteConfig.author.email}`}
@@ -99,17 +115,22 @@ export default function AboutPage() {
                   {siteConfig.author.email}
                 </a>
               </p>
+
               <p className="mt-1 text-xs text-[var(--text-walnut)]/75">
-                (Placeholder email — update in site configuration when ready.)
+                avikawrites17@gmail.com
               </p>
             </div>
           </div>
 
+          {/* Right Column */}
           <div className="lg:col-span-7">
+
+            {/* Introduction */}
             <div className="max-w-prose space-y-6 text-base leading-relaxed text-[var(--text-walnut)] text-pretty">
               <h2 className="font-playfair text-2xl font-medium text-[var(--text-charcoal)] sm:text-3xl">
                 Introduction
               </h2>
+
               <p>
                 <strong className="font-medium text-[var(--text-charcoal)]">
                   Avika Jugran
@@ -118,6 +139,7 @@ export default function AboutPage() {
                 poetry, narrative prose, essays, and the quiet ideas that shape
                 human experience.
               </p>
+
               <p>
                 This digital archive is designed as a quiet, enduring study —
                 a place where finished manuscripts, verse, short fiction, and
@@ -128,22 +150,26 @@ export default function AboutPage() {
                 <SectionDivider />
               </div>
 
+              {/* Biography */}
               <h2 className="font-playfair text-2xl font-medium text-[var(--text-charcoal)] sm:text-3xl">
                 Biographical Note (Placeholder)
               </h2>
+
               <p>
                 <em>
-                  Placeholder section: Reserved for Avika Jugran&rsquo;s
+                  Placeholder section: Reserved for Avika Jugran&apos;s
                   personal biography, academic background, literary influences,
                   and current writing projects.
                 </em>
               </p>
             </div>
 
+            {/* Literary Archive Navigation */}
             <div className="mt-12 border-t border-[var(--border-stone)] pt-10">
               <h2 className="editorial-label text-[var(--accent-slate)]">
                 Explore the Archive
               </h2>
+
               <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {literaryCollections.map((collection) => (
                   <li key={collection.slug}>
@@ -154,6 +180,7 @@ export default function AboutPage() {
                       <span className="font-cormorant text-xl font-medium text-[var(--text-charcoal)]">
                         {collection.romanNumeral}. {collection.title}
                       </span>
+
                       <span
                         aria-hidden="true"
                         className="text-xs text-[var(--accent-gold)]"
@@ -166,6 +193,7 @@ export default function AboutPage() {
               </ul>
             </div>
           </div>
+
         </div>
       </section>
     </>
