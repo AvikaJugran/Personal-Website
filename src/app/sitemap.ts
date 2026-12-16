@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { poemsData } from "@/data/writings";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  const routes: MetadataRoute.Sitemap = [
+  const baseRoutes: MetadataRoute.Sitemap = [
     {
       url: getCanonicalUrl("/"),
       lastModified,
@@ -35,5 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return routes;
+  const poemRoutes: MetadataRoute.Sitemap = poemsData.map((poem) => ({
+    url: getCanonicalUrl(`/poems/${poem.slug}/`),
+    lastModified,
+    changeFrequency: "monthly",
+    priority: poem.featured ? 0.85 : 0.75,
+    ...(poem.coverImage ? { images: [poem.coverImage] } : {}),
+  }));
+
+  return [...baseRoutes, ...poemRoutes];
 }
