@@ -35,6 +35,7 @@ export const siteConfig = {
   ] satisfies NavItem[],
   socialPlaceholders: [
     { label: "Substack", href: "https://substack.com/@avikajugran" },
+    { label: "Medium", href: "https://avikajugran.medium.com/" },
     { label: "Instagram", href: "https://www.instagram.com/blehhavuu/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/avikajugran/" },
   ],

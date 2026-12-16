@@ -110,6 +110,7 @@ export interface PoemEntry {
   featured: boolean;
   coverImage?: string;
   coverAlt?: string;
+  mediumUrl?: string;
 }
 
 export function getFeaturedPoems(poems: PoemEntry[] = poemsData): PoemEntry[] {
@@ -164,6 +165,7 @@ export const poemsData: PoemEntry[] = [
     featured: true,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27df1-0ab7-7525-8e86-2bb6893e63c0/imisshim.jpeg",
     coverAlt: "Cover image for I Miss Him by Avika Jugran",
+    mediumUrl: "https://medium.com/@avikawrites17/i-miss-him-poem-64d59254ae70",
   },
 
   {
@@ -196,6 +198,7 @@ export const poemsData: PoemEntry[] = [
     featured: true,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27df1-fdc2-7c63-8607-651a1bcc36dd/irishgoodbye.jpg",
     coverAlt: "Handwritten cover image for Irish Goodbye by Avika Jugran",
+    mediumUrl: "https://avikajugran.medium.com/irish-goodbye-85879733f450",
   },
 
   {
@@ -242,6 +245,7 @@ export const poemsData: PoemEntry[] = [
     featured: false,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-7cfc-72c5-aede-cbe219fe17af/stillwaiting.jpeg",
     coverAlt: "Cover image for Still Waiting by Avika Jugran",
+    mediumUrl: "https://avikajugran.medium.com/still-waiting-082c05ae92df",
   },
 
   {
@@ -279,6 +283,7 @@ export const poemsData: PoemEntry[] = [
     featured: false,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27df1-9203-7eeb-8696-9f033dd57569/straycat.jpg",
     coverAlt: "Handwritten cover image for Leaving Stray Cat Behind Once It Felt Safe With You",
+    mediumUrl: "https://avikajugran.medium.com/stray-cat-3438fe0688f8",
   },
 
   {
@@ -317,6 +322,7 @@ export const poemsData: PoemEntry[] = [
     featured: true,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-7e83-7c30-b9c6-2a90b23286b5/theresnogoingback.jpeg",
     coverAlt: "Cover image for There's No Going Back by Avika Jugran",
+    mediumUrl: "https://avikajugran.medium.com/theres-no-going-back-c14d502df48f",
   },
 
   {
