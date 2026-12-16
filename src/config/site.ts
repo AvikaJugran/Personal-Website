@@ -13,7 +13,7 @@ export const siteConfig = {
     "The official website of Avika Jugran, writer and poet. Explore her literary works, poetry, essays, novels, and biographical archive, featuring her writing, reflections, and literary journey.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://avika.dino.icu",
+    "https://avikajugran.dino.icu",
   author: {
     name: "Avika Jugran",
     alternateName: "Avika Jugran",

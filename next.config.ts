@@ -6,6 +6,25 @@ const isStaticExport =
 
 const nextConfig: NextConfig = {
   ...(isStaticExport ? { output: "export" } : {}),
+  ...(!isStaticExport
+    ? {
+        async redirects() {
+          return [
+            {
+              source: "/:path*",
+              has: [
+                {
+                  type: "host",
+                  value: "avika.dino.icu",
+                },
+              ],
+              destination: "https://avikajugran.dino.icu/:path*",
+              permanent: true,
+            },
+          ];
+        },
+      }
+    : {}),
   trailingSlash: true,
   images: {
     unoptimized: true,
