@@ -10,7 +10,7 @@ export const siteConfig = {
   subtitle:
     "Exploring literature, poetry, stories and the ideas that make us human.",
   description:
-    "The official literary website of Avika Jugran — writer, reader, and observer. Explore her novels, poetry, and biographical archive.",
+    "The official website of Avika Jugran, writer and poet. Explore her literary works, poetry, essays, novels, and biographical archive, featuring her writing, reflections, and literary journey.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     "https://avika.dino.icu",

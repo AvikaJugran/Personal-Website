@@ -118,8 +118,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
-        url: siteConfig.url,
-        name: `${siteConfig.name} — Literary Archive`,
+        url: `${siteConfig.url}/`,
+        name: siteConfig.name,
+        alternateName: "Avika Jugran — Writer, Reader, Observer.",
         description: siteConfig.description,
         publisher: {
           "@id": `${siteConfig.url}/#person`,

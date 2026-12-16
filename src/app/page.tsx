@@ -8,6 +8,7 @@ import {
   selectedWritingsPlaceholders,
 } from "@/data/writings";
 import { SectionDivider } from "@/components/SectionDivider";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} — Writer. Reader. Observer.`,
@@ -37,8 +38,17 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Avika Jugran",
+    alternateName: "Avika Jugran — Writer, Reader, Observer.",
+    url: getCanonicalUrl("/"),
+  };
+
   return (
     <>
+      <JsonLd data={websiteJsonLd} />
       {/* B. Editorial Hero Section */}
       <section className="relative border-b border-[var(--border-stone)] bg-[var(--bg-ivory)]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:px-8 md:py-24 lg:grid-cols-12 lg:gap-16 lg:px-12 lg:py-28">
