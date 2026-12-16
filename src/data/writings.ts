@@ -111,6 +111,7 @@ export interface PoemEntry {
   coverImage?: string;
   coverAlt?: string;
   mediumUrl?: string;
+  substackUrl?: string;
 }
 
 export function getFeaturedPoems(poems: PoemEntry[] = poemsData): PoemEntry[] {
@@ -199,6 +200,7 @@ export const poemsData: PoemEntry[] = [
     coverImage: "https://user-cdn.hackclub-assets.com/01a27df1-fdc2-7c63-8607-651a1bcc36dd/irishgoodbye.jpg",
     coverAlt: "Handwritten cover image for Irish Goodbye by Avika Jugran",
     mediumUrl: "https://avikajugran.medium.com/irish-goodbye-85879733f450",
+    substackUrl: "https://avikajugran.substack.com/p/irish-goodbye",
   },
 
   {
@@ -246,6 +248,7 @@ export const poemsData: PoemEntry[] = [
     coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-7cfc-72c5-aede-cbe219fe17af/stillwaiting.jpeg",
     coverAlt: "Cover image for Still Waiting by Avika Jugran",
     mediumUrl: "https://avikajugran.medium.com/still-waiting-082c05ae92df",
+    substackUrl: "https://avikajugran.substack.com/p/still-waiting",
   },
 
   {
@@ -284,6 +287,7 @@ export const poemsData: PoemEntry[] = [
     coverImage: "https://user-cdn.hackclub-assets.com/01a27df1-9203-7eeb-8696-9f033dd57569/straycat.jpg",
     coverAlt: "Handwritten cover image for Leaving Stray Cat Behind Once It Felt Safe With You",
     mediumUrl: "https://avikajugran.medium.com/stray-cat-3438fe0688f8",
+    substackUrl: "https://avikajugran.substack.com/p/stray-cat-8db",
   },
 
   {
@@ -323,6 +327,7 @@ export const poemsData: PoemEntry[] = [
     coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-7e83-7c30-b9c6-2a90b23286b5/theresnogoingback.jpeg",
     coverAlt: "Cover image for There's No Going Back by Avika Jugran",
     mediumUrl: "https://avikajugran.medium.com/theres-no-going-back-c14d502df48f",
+    substackUrl: "https://avikajugran.substack.com/p/theres-no-going-back",
   },
 
   {
@@ -362,5 +367,6 @@ export const poemsData: PoemEntry[] = [
     featured: false,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-801a-7b50-b976-ad24c741fdcf/tumhotoh.jpeg",
     coverAlt: "Cover image for Tum Ho Toh by Avika Jugran",
+    substackUrl: "https://avikajugran.substack.com/p/tum-ho-toh",
   },
 ];

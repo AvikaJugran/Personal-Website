@@ -256,16 +256,31 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
                     &mdash; {siteConfig.author.name}
                   </p>
 
-                  {poem.mediumUrl && (
-                    <a
-                      href={poem.mediumUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-burgundy)]"
-                    >
-                      <span>Read on Medium</span>
-                      <span aria-hidden="true">&rarr;</span>
-                    </a>
+                  {(poem.mediumUrl || poem.substackUrl) && (
+                    <div className="flex flex-wrap items-center gap-3">
+                      {poem.mediumUrl && (
+                        <a
+                          href={poem.mediumUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-burgundy)]"
+                        >
+                          <span>Read on Medium</span>
+                          <span aria-hidden="true">&rarr;</span>
+                        </a>
+                      )}
+                      {poem.substackUrl && (
+                        <a
+                          href={poem.substackUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-burgundy)]"
+                        >
+                          <span>Read on Substack</span>
+                          <span aria-hidden="true">&rarr;</span>
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>
