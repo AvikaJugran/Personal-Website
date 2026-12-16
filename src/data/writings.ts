@@ -43,18 +43,6 @@ export const selectedWritingsPlaceholders: WritingPlaceholder[] = [
     href: "/novels/",
     isPlaceholder: true,
   },
-  {
-    id: "poem-1",
-    category: "poetry",
-    categoryHref: "/poems/",
-    title: "Forthcoming Poem Placeholder: Untitled Verse Sequence I",
-    excerpt:
-      "Placeholder summary — reserved for an original poem or verse sequence to be published here upon completion.",
-    dateLabel: "Released",
-    readingTime: "Est. 1 min read",
-    href: "/poems/",
-    isPlaceholder: true,
-  },
 ];
 
 export const literaryCollections: LiteraryCollection[] = [
@@ -73,12 +61,8 @@ export const literaryCollections: LiteraryCollection[] = [
       "No novel manuscripts or chapters have been published here yet. This space is reserved for forthcoming long-form fiction, synopses, and selected excerpts.",
     forthcomingSlots: [
       {
-        label: "Manuscript Slot 01",
+        label: "You Are the Reason",
         note: "Reserved for future novel synopsis and opening chapter.",
-      },
-      {
-        label: "Manuscript Slot 02",
-        note: "Reserved for notes on narrative structure and setting.",
       },
     ],
   },
@@ -125,126 +109,252 @@ export interface PoemEntry {
   readingTime: string;
   featured: boolean;
   coverImage?: string;
-  coverAlt: string;
+  coverAlt?: string;
 }
+
+export function getFeaturedPoems(poems: PoemEntry[] = poemsData): PoemEntry[] {
+  return poems.filter((poem) => poem.featured);
+}
+
+export function getPoemCoverAlt(poem: PoemEntry): string {
+  return poem.coverAlt || `Cover image for ${poem.title} by Avika Jugran`;
+}
+
 
 export const poemsData: PoemEntry[] = [
   {
-    slug: "untitled-poem-i",
-    plateNumber: "Plate I",
-    title: "Untitled Poem I (Placeholder)",
-    subtitle: "Verse Placeholder — Featured Folio",
+    slug: "i-miss-him",
+    plateNumber: "I",
+    title: "I Miss Him",
+    subtitle: "Poetry · 28 May 2026",
     excerpt:
-      "Placeholder preview — reserved for the opening lines of Avika Jugran's first featured poem.",
+      "I miss him like a rain when hot breeze touch the skin and we hate it and we pray that rain should come...",
     stanzas: [
       [
-        "Placeholder stanza I — line one reserved for original verse,",
-        "Line two reserved for cadence, imagery, and quiet observation,",
-        "Line three held open for the poet's own voice.",
+        "I miss him",
       ],
       [
-        "Placeholder stanza II — this page is ready for full-length poetry,",
-        "Set in classical serif typography with generous margin and breath.",
+        "Just as a rain comes and the hot sunlight hits",
+        "in the face which we hate",
+      ],
+      [
+        "But when the midnight rain comes and goes",
+        "away like a cat comes without letting us know",
+        "rain is such a beautiful weather which always",
+        "reminds me the beauty of the poetry which",
+        "make me write beautiful thing",
+      ],
+      [
+        "Beautiful thing like him.",
+      ],
+      [
+        "I miss him like a rain when hot breeze touch",
+        "the skin and we hate it and we pray that rain",
+        "should come and when it comes everything",
+        "changes mood of the people, the hot breeze",
+        "changes into chill vibes and love for him",
+        "always will remain the same",
+      ],
+      [
+        "28 May 2026",
       ],
     ],
-    dateLabel: "Forthcoming",
+    dateLabel: "28 May 2026",
     readingTime: "Est. 1 min read",
     featured: true,
-    coverAlt: "Classical archival cover placeholder for Untitled Poem I",
+    coverImage: "https://user-cdn.hackclub-assets.com/01a27df1-0ab7-7525-8e86-2bb6893e63c0/imisshim.jpeg",
+    coverAlt: "Cover image for I Miss Him by Avika Jugran",
   },
+
   {
-    slug: "untitled-poem-ii",
-    plateNumber: "Plate II",
-    title: "Untitled Poem II (Placeholder)",
-    subtitle: "Verse Placeholder — Featured Folio",
+    slug: "irish-goodbye",
+    plateNumber: "II",
+    title: "Irish Goodbye",
+    subtitle: "Poetry",
     excerpt:
-      "Placeholder preview — reserved for the opening lines of Avika Jugran's second featured poem.",
+      "I will leave like an Irish goodbye — no final goodbyes, no final answers, just silence that took my place.",
     stanzas: [
       [
-        "Placeholder stanza I — reserved for an original lyric poem,",
-        "Exploring memory, stillness, and the weight of unspoken words.",
+        "I will leave like an Irish goodbye",
+        "no final goodbyes, no final answers, just silence",
+        "that took my place. Some endings don't",
+        "announce themselves. Until one morning you",
+        "realize the goodbye already happened when",
+        "there will be no text, no calls, only",
+        "one tick mark making you realize no texts",
+        "are going...",
       ],
       [
-        "Placeholder stanza II — replace this text in src/data/writings.ts",
-        "When the manuscript is ready for publication.",
+        "Not every farewell have a voice",
+        "Some don't say goodbyes",
+        "They simply become silent,",
+        "And call it leaving.",
       ],
     ],
-    dateLabel: "Forthcoming",
+    dateLabel: "Handwritten",
+    readingTime: "Est. 1 min read",
+    featured: true,
+    coverImage: "https://user-cdn.hackclub-assets.com/01a27df1-fdc2-7c63-8607-651a1bcc36dd/irishgoodbye.jpg",
+    coverAlt: "Handwritten cover image for Irish Goodbye by Avika Jugran",
+  },
+
+  {
+    slug: "still-waiting",
+    plateNumber: "III",
+    title: "Still Waiting",
+    subtitle: "Poetry · 18 December 2025",
+    excerpt:
+      "Still waiting for you but don't know the ending or beginning...",
+    stanzas: [
+      [
+        "Still waiting for you but don't know the ending",
+        "or beginning",
+      ],
+      [
+        "still waiting but..",
+      ],
+      [
+        "Don't know if you still love me or not",
+      ],
+      [
+        "Don't know if you still like my poetries or not",
+      ],
+      [
+        "Don't know You still look for me or not",
+      ],
+      [
+        "Don't know I should still wait or not",
+      ],
+      [
+        "Yeah you are my first love but do you still love",
+        "me the same I don't know...but still waiting for",
+        "you...",
+      ],
+      [
+        "~A.J",
+      ],
+      [
+        "18 December 2025",
+      ],
+    ],
+    dateLabel: "18 December 2025",
+    readingTime: "Est. 1 min read",
+    featured: false,
+    coverImage: "/images/StillWaiting.jpg",
+    coverAlt: "Cover image for Still Waiting by Avika Jugran",
+  },
+
+  {
+    slug: "leaving-stray-cat-behind",
+    plateNumber: "IV",
+    title: "Leaving Stray Cat Behind Once It Felt Safe With You",
+    subtitle: "Poetry",
+    excerpt:
+      "You left me like a stray cat when I felt like home when I was being loved and treated right.",
+    stanzas: [
+      [
+        "You left me like a stray cat when",
+        "I felt like home when I was being",
+        "loved and treated right. Your love",
+        "was like a story for cat that cat",
+        "got so attached that it took",
+        "everyday desperate to see you to feel your",
+        "warmth of your hands and cat was",
+        "always got so happy whenever it saw",
+        "you, but one day you stopped coming",
+        "you stopped there was no more warmth of",
+        "your hand, no more loving, no more games...",
+      ],
+      [
+        "that cat was so desperate until she saw",
+        "you and got excited but when she saw",
+        "[Uncertain handwritten insertion: she was trying to wake you up but you didn't wake up there]",
+        "you n she got to know... You already left",
+        "her you left the stray cat that stray cat",
+        "which once felt like home with you...",
+      ],
+    ],
+    dateLabel: "Handwritten",
     readingTime: "Est. 2 min read",
-    featured: true,
-    coverAlt: "Classical archival cover placeholder for Untitled Poem II",
+    featured: false,
+    coverImage: "https://user-cdn.hackclub-assets.com/01a27df1-9203-7eeb-8696-9f033dd57569/straycat.jpg",
+    coverAlt: "Handwritten cover image for Leaving Stray Cat Behind Once It Felt Safe With You",
   },
+
   {
-    slug: "untitled-poem-iii",
-    plateNumber: "Plate III",
-    title: "Untitled Poem III (Placeholder)",
-    subtitle: "Verse Placeholder — Featured Folio",
+    slug: "theres-no-going-back",
+    plateNumber: "V",
+    title: "There's No Going Back",
+    subtitle: "Poetry · Archive",
     excerpt:
-      "Placeholder preview — reserved for the opening lines of Avika Jugran's third featured poem.",
+      "I looked at you, and my heart skipped a beat. There was no going back...",
     stanzas: [
       [
-        "Placeholder stanza I — reserved for an original verse sequence,",
-        "Structured for quiet, unhurried reading.",
+        "There's no going back",
       ],
       [
-        "Placeholder stanza II — add a cover image URL anytime",
-        "To replace the archival plate frame with artwork or photography.",
+        "I looked at you, and my heart skipped a beat,",
+      ],
+      [
+        "There was no going back, Until you come with",
+        "me,",
+      ],
+      [
+        "The way you hugged me, hold me it made me",
+        "realize maybe I don't deserve it but.. There's",
+        "was no going back...",
+      ],
+      [
+        "Maybe I will be miserable without you... But i",
+        "hope you will never leave me right??",
+      ],
+      [
+        "~AJ",
       ],
     ],
-    dateLabel: "Forthcoming",
+    dateLabel: "Undated",
     readingTime: "Est. 1 min read",
     featured: true,
-    coverAlt: "Classical archival cover placeholder for Untitled Poem III",
+    coverImage: "/images/Theresnogoingback.jpg",
+    coverAlt: "Cover image for There's No Going Back by Avika Jugran",
   },
+
   {
-    slug: "untitled-poem-iv",
-    plateNumber: "Plate IV",
-    title: "Untitled Poem IV (Placeholder)",
-    subtitle: "Verse Placeholder — Archive",
+    slug: "tum-ho-toh",
+    plateNumber: "VI",
+    title: "Tum Ho Toh",
+    subtitle: "Poetry · 18 December 2025",
     excerpt:
-      "Placeholder preview — reserved for an additional poem in the complete poetry archive.",
+      "Wo ek khubsurat shaayari ki terah hai. Jisko dekhkr haar baatein yaad ati hai...",
     stanzas: [
       [
-        "Placeholder stanza I — reserved for original verse in the complete archive.",
+        "Wo ek khubsurat shaayari ki terah hai",
+        "Jisko dekhkr haar baatein yaad ati hai",
+        "Jisko soch kr din roshan ho jata hai",
+        "Aur ek baar baat ho jaye, toh dil ko sukoon mil",
+        "jata hai",
+      ],
+      [
+        "Mujhe pta hai ki tum ab mere ho, per dil ke kisi",
+        "koone m ab bhi ek der rehta hai jaise khushi",
+        "milne ke baad bhi kahi tumhe kho na du yahi",
+        "khayal sataata rheta hai",
+      ],
+      [
+        "Tum ho toh zindagi puri lgti",
+        "Haar khushi ki wajhe tum lgte ho.",
+      ],
+      [
+        "~AJ",
+      ],
+      [
+        "18 December 2025",
       ],
     ],
-    dateLabel: "Forthcoming",
+    dateLabel: "18 December 2025",
     readingTime: "Est. 1 min read",
     featured: false,
-    coverAlt: "Classical archival cover placeholder for Untitled Poem IV",
-  },
-  {
-    slug: "untitled-poem-v",
-    plateNumber: "Plate V",
-    title: "Untitled Poem V (Placeholder)",
-    subtitle: "Verse Placeholder — Archive",
-    excerpt:
-      "Placeholder preview — reserved for an additional poem in the complete poetry archive.",
-    stanzas: [
-      [
-        "Placeholder stanza I — reserved for original verse in the complete archive.",
-      ],
-    ],
-    dateLabel: "Forthcoming",
-    readingTime: "Est. 2 min read",
-    featured: false,
-    coverAlt: "Classical archival cover placeholder for Untitled Poem V",
-  },
-  {
-    slug: "untitled-poem-vi",
-    plateNumber: "Plate VI",
-    title: "Untitled Poem VI (Placeholder)",
-    subtitle: "Verse Placeholder — Archive",
-    excerpt:
-      "Placeholder preview — reserved for an additional poem in the complete poetry archive.",
-    stanzas: [
-      [
-        "Placeholder stanza I — reserved for original verse in the complete archive.",
-      ],
-    ],
-    dateLabel: "Forthcoming",
-    readingTime: "Est. 1 min read",
-    featured: false,
-    coverAlt: "Classical archival cover placeholder for Untitled Poem VI",
+    coverImage: "/images/Tumhotoh.jpg",
+    coverAlt: "Cover image for Tum Ho Toh by Avika Jugran",
   },
 ];

@@ -3,7 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type KeyboardEvent } from "react";
-import type { PoemEntry } from "@/data/writings";
+import {
+  getFeaturedPoems,
+  getPoemCoverAlt,
+  type PoemEntry,
+} from "@/data/writings";
 
 interface PoemsArchiveClientProps {
   poems: PoemEntry[];
@@ -14,7 +18,7 @@ type TabKey = "featured" | "all";
 export function PoemsArchiveClient({ poems }: PoemsArchiveClientProps) {
   const [activeTab, setActiveTab] = useState<TabKey>("featured");
 
-  const featuredPoems = poems.filter((poem) => poem.featured).slice(0, 3);
+  const featuredPoems = getFeaturedPoems(poems);
   const visiblePoems = activeTab === "featured" ? featuredPoems : poems;
 
   function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, current: TabKey) {
@@ -84,8 +88,12 @@ export function PoemsArchiveClient({ poems }: PoemsArchiveClientProps) {
 
         <p className="pb-3.5 text-xs tracking-[0.14em] text-[var(--text-walnut)] uppercase">
           {activeTab === "featured"
-            ? "Curated Selection — 3 Works"
-            : `Complete Folio — ${poems.length} Works`}
+            ? `Curated Selection — ${featuredPoems.length} ${
+                featuredPoems.length === 1 ? "Work" : "Works"
+              }`
+            : `Complete Folio — ${poems.length} ${
+                poems.length === 1 ? "Work" : "Works"
+              }`}
         </p>
       </div>
 
@@ -108,7 +116,7 @@ export function PoemsArchiveClient({ poems }: PoemsArchiveClientProps) {
                   {poem.coverImage ? (
                     <Image
                       src={poem.coverImage}
-                      alt={poem.coverAlt}
+                      alt={getPoemCoverAlt(poem)}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"

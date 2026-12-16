@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
 import {
+  getFeaturedPoems,
+  getPoemCoverAlt,
   literaryCollections,
   literaryQuotePlaceholder,
   selectedWritingsPlaceholders,
@@ -131,6 +133,65 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 grid gap-px border border-[var(--border-stone)] bg-[var(--border-stone)] md:grid-cols-2">
+            {getFeaturedPoems().map((poem) => (
+              <article
+                key={poem.slug}
+                className="group flex flex-col justify-between bg-[var(--bg-ivory)] p-8 transition-colors duration-200 hover:bg-[var(--bg-parchment)]/60 sm:p-10"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Link
+                      href="/poems/"
+                      className="editorial-label text-[var(--accent-burgundy)] transition-colors hover:text-[var(--accent-gold)]"
+                    >
+                      Poetry &middot; Featured
+                    </Link>
+                    <span className="text-xs tracking-[0.12em] text-[var(--text-walnut)] uppercase">
+                      {poem.dateLabel}
+                    </span>
+                  </div>
+
+                  {poem.coverImage && (
+                    <Link
+                      href={`/poems/${poem.slug}/`}
+                      className="mt-5 block border border-[var(--border-stone)] bg-[var(--bg-parchment)]/65 p-2.5"
+                    >
+                      <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--border-stone)] bg-[var(--bg-ivory)]">
+                        <Image
+                          src={poem.coverImage}
+                          alt={getPoemCoverAlt(poem)}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    </Link>
+                  )}
+
+                  <h3 className="mt-5 font-playfair text-2xl font-medium leading-snug text-[var(--text-charcoal)] text-balance transition-colors group-hover:text-[var(--accent-burgundy)]">
+                    <Link href={`/poems/${poem.slug}/`}>{poem.title}</Link>
+                  </h3>
+
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
+                    {poem.excerpt}
+                  </p>
+                </div>
+
+                <div className="mt-8 flex items-center justify-between border-t border-[var(--border-stone)] pt-5">
+                  <span className="text-xs tracking-[0.12em] text-[var(--text-walnut)] uppercase">
+                    {poem.readingTime}
+                  </span>
+                  <Link
+                    href={`/poems/${poem.slug}/`}
+                    className="editorial-link text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase hover:text-[var(--accent-gold)]"
+                  >
+                    <span>Read Poem</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+
             {selectedWritingsPlaceholders.map((item) => (
               <article
                 key={item.id}

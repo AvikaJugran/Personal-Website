@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
-import { poemsData } from "@/data/writings";
+import { getPoemCoverAlt, poemsData } from "@/data/writings";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionDivider } from "@/components/SectionDivider";
 
@@ -49,7 +49,7 @@ export async function generateMetadata({
           url: ogImage,
           width: 1200,
           height: 1600,
-          alt: poem.coverAlt,
+          alt: getPoemCoverAlt(poem),
         },
       ],
     },
@@ -197,7 +197,7 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
                   {poem.coverImage ? (
                     <Image
                       src={poem.coverImage}
-                      alt={poem.coverAlt}
+                      alt={getPoemCoverAlt(poem)}
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 40vw"
