@@ -240,7 +240,7 @@ export const poemsData: PoemEntry[] = [
     dateLabel: "18 December 2025",
     readingTime: "Est. 1 min read",
     featured: false,
-    coverImage: "/images/StillWaiting.jpg",
+    coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-7cfc-72c5-aede-cbe219fe17af/stillwaiting.jpeg",
     coverAlt: "Cover image for Still Waiting by Avika Jugran",
   },
 
@@ -315,7 +315,7 @@ export const poemsData: PoemEntry[] = [
     dateLabel: "Undated",
     readingTime: "Est. 1 min read",
     featured: true,
-    coverImage: "/images/Theresnogoingback.jpg",
+    coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-7e83-7c30-b9c6-2a90b23286b5/theresnogoingback.jpeg",
     coverAlt: "Cover image for There's No Going Back by Avika Jugran",
   },
 
@@ -354,7 +354,7 @@ export const poemsData: PoemEntry[] = [
     dateLabel: "18 December 2025",
     readingTime: "Est. 1 min read",
     featured: false,
-    coverImage: "/images/Tumhotoh.jpg",
+    coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-801a-7b50-b976-ad24c741fdcf/tumhotoh.jpeg",
     coverAlt: "Cover image for Tum Ho Toh by Avika Jugran",
   },
 ];
