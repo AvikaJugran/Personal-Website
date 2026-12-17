@@ -121,7 +121,7 @@ export default function AboutPage() {
           </p>
 
           <h1 className="mt-4 font-cormorant text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.06] tracking-tight text-[var(--text-charcoal)] text-balance">
-            A Life Among Words
+            About {siteConfig.name}
           </h1>
 
           <p className="mt-5 max-w-2xl font-eb-garamond text-xl italic leading-relaxed text-[var(--text-walnut)] text-pretty sm:text-2xl">

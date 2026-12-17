@@ -102,8 +102,8 @@ export default function HomePage() {
             </div>
 
             <h1 className="mt-6 font-cormorant text-[clamp(2.75rem,5.5vw,5rem)] font-medium leading-[1.05] tracking-[-0.015em] text-[var(--text-charcoal)] text-balance">
-              <span className="sr-only">{siteConfig.name} — </span>
-              {siteConfig.tagline}
+              <span className="block">{siteConfig.name}</span>
+              <span className="mt-2 block text-[0.72em]">{siteConfig.tagline}</span>
             </h1>
 
             <p className="mt-7 max-w-xl font-eb-garamond text-[clamp(1.25rem,2vw,1.625rem)] italic leading-relaxed text-[var(--text-walnut)] text-pretty">

@@ -52,6 +52,12 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.author.name, url: siteConfig.url }],
   creator: siteConfig.author.name,
   publisher: siteConfig.author.name,
+  category: "literature",
+  formatDetection: {
+    email: false,
+    telephone: false,
+    address: false,
+  },
   keywords: [
     "Avika Jugran",
     "Avika",
@@ -153,6 +159,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           "https://medium.com/@avikawrites17",
         ],
         mainEntityOfPage: getCanonicalUrl("/"),
+        subjectOf: {
+          "@id": `${siteConfig.url}/#website`,
+        },
         knowsLanguage: ["English", "Hindi"],
         knowsAbout: [
           "Literature",
