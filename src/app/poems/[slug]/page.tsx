@@ -100,10 +100,21 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
         headline: poem.title,
         name: poem.title,
         description: poem.excerpt,
+        abstract: poem.excerpt,
         genre: "Poetry",
+        keywords: [
+          poem.title,
+          `${poem.title} poem`,
+          `${poem.title} by ${siteConfig.name}`,
+          siteConfig.name,
+          "Avika",
+          "Avika Jugran writer",
+          "Original poetry",
+        ],
         image: ogImage,
         wordCount,
         url: canonical,
+        ...(poem.isoDate ? { datePublished: poem.isoDate } : {}),
         ...(externalUrls.length > 0 ? { sameAs: externalUrls } : {}),
         author: {
           "@id": `${siteConfig.url}/#person`,
@@ -114,7 +125,7 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
         isPartOf: {
           "@id": `${siteConfig.url}/#website`,
         },
-        inLanguage: "en",
+        inLanguage: poem.inLanguage || "en",
       },
       {
         "@type": "BreadcrumbList",

@@ -40,17 +40,53 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const websiteJsonLd = {
+  const featuredPoems = getFeaturedPoems();
+
+  const homePageJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Avika Jugran",
-    alternateName: "Avika Jugran — Writer, Reader, Observer.",
-    url: getCanonicalUrl("/"),
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${siteConfig.url}/#webpage`,
+        url: getCanonicalUrl("/"),
+        name: `${siteConfig.name} — Writer. Reader. Observer.`,
+        description: siteConfig.description,
+        isPartOf: {
+          "@id": `${siteConfig.url}/#website`,
+        },
+        about: {
+          "@id": `${siteConfig.url}/#person`,
+        },
+        mainEntity: {
+          "@id": `${siteConfig.url}/#person`,
+        },
+        inLanguage: "en",
+      },
+      {
+        "@type": "ItemList",
+        name: `Selected Writings by ${siteConfig.name}`,
+        numberOfItems: featuredPoems.length + selectedWritingsPlaceholders.length,
+        itemListElement: [
+          ...featuredPoems.map((poem, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: getCanonicalUrl(`/poems/${poem.slug}/`),
+            name: poem.title,
+          })),
+          ...selectedWritingsPlaceholders.map((item, index) => ({
+            "@type": "ListItem",
+            position: featuredPoems.length + index + 1,
+            url: getCanonicalUrl(item.href),
+            name: item.title,
+          })),
+        ],
+      },
+    ],
   };
 
   return (
     <>
-      <JsonLd data={websiteJsonLd} />
+      <JsonLd data={homePageJsonLd} />
       {/* B. Editorial Hero Section */}
       <section className="relative border-b border-[var(--border-stone)] bg-[var(--bg-ivory)]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:px-8 md:py-24 lg:grid-cols-12 lg:gap-16 lg:px-12 lg:py-28">
@@ -66,6 +102,7 @@ export default function HomePage() {
             </div>
 
             <h1 className="mt-6 font-cormorant text-[clamp(2.75rem,5.5vw,5rem)] font-medium leading-[1.05] tracking-[-0.015em] text-[var(--text-charcoal)] text-balance">
+              <span className="sr-only">{siteConfig.name} — </span>
               {siteConfig.tagline}
             </h1>
 
@@ -323,10 +360,10 @@ export default function HomePage() {
 
             <div className="max-w-prose space-y-5 text-base leading-relaxed text-[var(--text-walnut)] text-pretty">
               <p>
-                Avika Jugran is a writer, reader, and quiet observer drawn to the
-                enduring architecture of language — how a single sentence can
-                preserve a fleeting mood, a forgotten room, or an entire moral
-                world.
+                Avika Jugran (also known as Avika) is an Indian writer, poet,
+                and quiet observer drawn to the enduring architecture of
+                language — how a single sentence can preserve a fleeting mood, a
+                forgotten room, or an entire moral world.
               </p>
               <p>
                 This website serves as her literary archive: a calm, permanent

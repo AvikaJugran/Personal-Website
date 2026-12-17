@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { authorFaqData } from "@/data/faq";
 import { literaryCollections } from "@/data/writings";
 import { SectionDivider } from "@/components/SectionDivider";
 import { JsonLd } from "@/components/JsonLd";
@@ -66,6 +67,17 @@ export default function AboutPage() {
             item: getCanonicalUrl("/about/"),
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: authorFaqData.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
       },
     ],
   };
@@ -172,10 +184,11 @@ export default function AboutPage() {
                 <strong className="font-medium text-[var(--text-charcoal)]">
                   Avika Jugran
                 </strong>{" "}
-                is an Indian writer and poet whose literary writing and
-                reflections explore original poetry—often melancholic poetry
-                inspired by real-life experiences—alongside narrative prose,
-                short fiction, and long-form novels.
+                (also known simply as Avika, and by her pen initials A.J.) is an
+                Indian writer and poet whose literary writing and reflections
+                explore original poetry—often melancholic poetry inspired by
+                real-life experiences—alongside narrative prose, short fiction,
+                and long-form novels.
               </p>
 
               <p>
@@ -266,6 +279,28 @@ Writing is not merely an artistic pursuit; it is a way of preserving experiences
                   </li>
                 ))}
               </ul>
+            </div>
+
+            {/* Frequently Asked Questions (AI / Search Discovery) */}
+            <div className="mt-12 border-t border-[var(--border-stone)] pt-10">
+              <h2 className="editorial-label text-[var(--accent-slate)]">
+                Frequently Asked Questions
+              </h2>
+              <dl className="mt-5 space-y-6">
+                {authorFaqData.map((item) => (
+                  <div
+                    key={item.question}
+                    className="border border-[var(--border-stone)] bg-[var(--bg-parchment)]/35 p-5"
+                  >
+                    <dt className="font-playfair text-lg font-medium text-[var(--text-charcoal)]">
+                      {item.question}
+                    </dt>
+                    <dd className="mt-2 text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
+                      {item.answer}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
 

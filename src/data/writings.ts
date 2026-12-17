@@ -106,6 +106,8 @@ export interface PoemEntry {
   excerpt: string;
   stanzas: string[][];
   dateLabel: string;
+  isoDate?: string;
+  inLanguage?: string;
   readingTime: string;
   featured: boolean;
   coverImage?: string;
@@ -162,6 +164,8 @@ export const poemsData: PoemEntry[] = [
       ],
     ],
     dateLabel: "28 May 2026",
+    isoDate: "2026-05-28",
+    inLanguage: "en",
     readingTime: "Est. 1 min read",
     featured: true,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27df1-0ab7-7525-8e86-2bb6893e63c0/imisshim.jpeg",
@@ -243,6 +247,8 @@ export const poemsData: PoemEntry[] = [
       ],
     ],
     dateLabel: "18 December 2025",
+    isoDate: "2025-12-18",
+    inLanguage: "en",
     readingTime: "Est. 1 min read",
     featured: false,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-7cfc-72c5-aede-cbe219fe17af/stillwaiting.jpeg",
@@ -363,6 +369,8 @@ export const poemsData: PoemEntry[] = [
       ],
     ],
     dateLabel: "18 December 2025",
+    isoDate: "2025-12-18",
+    inLanguage: "hi-Latn",
     readingTime: "Est. 1 min read",
     featured: false,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-801a-7b50-b976-ad24c741fdcf/tumhotoh.jpeg",

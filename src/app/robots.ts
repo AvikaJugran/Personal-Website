@@ -3,9 +3,32 @@ import { getCanonicalUrl, siteConfig } from "@/config/site";
 
 export const dynamic = "force-static";
 
+const AI_AND_SEARCH_BOTS = [
+  "OAI-SearchBot",
+  "GPTBot",
+  "ChatGPT-User",
+  "Googlebot",
+  "Google-Extended",
+  "GoogleOther",
+  "PerplexityBot",
+  "Perplexity-User",
+  "ClaudeBot",
+  "Claude-User",
+  "anthropic-ai",
+  "Applebot",
+  "Applebot-Extended",
+  "DuckAssistBot",
+  "meta-externalagent",
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      ...AI_AND_SEARCH_BOTS.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow: ["/_next/", "/api/"],
+      })),
       {
         userAgent: "*",
         allow: "/",

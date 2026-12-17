@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
 import { literaryCollections } from "@/data/writings";
 import { CollectionPageTemplate } from "@/components/CollectionPageTemplate";
+import { JsonLd } from "@/components/JsonLd";
 
 const collection = literaryCollections.find((c) => c.slug === "novels")!;
 
@@ -39,5 +40,26 @@ export const metadata: Metadata = {
 };
 
 export default function NovelsPage() {
-  return <CollectionPageTemplate collection={collection} />;
+  const novelJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: "You Are the Reason",
+    author: {
+      "@id": `${siteConfig.url}/#person`,
+    },
+    publisher: {
+      "@id": `${siteConfig.url}/#person`,
+    },
+    url: getCanonicalUrl("/novels/"),
+    description:
+      "Forthcoming novel by Indian writer and poet Avika Jugran.",
+    inLanguage: "en",
+  };
+
+  return (
+    <>
+      <JsonLd data={novelJsonLd} />
+      <CollectionPageTemplate collection={collection} />
+    </>
+  );
 }
