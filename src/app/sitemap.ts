@@ -27,12 +27,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
+      images: [siteConfig.images.hero],
     },
     {
       url: getCanonicalUrl("/poems/"),
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
+      images: [siteConfig.images.hero],
     },
   ];
 

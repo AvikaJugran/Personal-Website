@@ -10,6 +10,13 @@ const collection = literaryCollections.find((c) => c.slug === "poems")!;
 export const metadata: Metadata = {
   title: "Poems & Poetry",
   description: `${collection.longDescription} Published on ${siteConfig.name}'s official literary archive.`,
+  keywords: [
+    `${siteConfig.name} poems`,
+    `${siteConfig.name} poetry`,
+    "Original poetry",
+    "Melancholic poetry",
+    ...poemsData.map((p) => `${p.title} ${siteConfig.name}`),
+  ],
   alternates: {
     canonical: getCanonicalUrl(collection.href),
   },
@@ -48,6 +55,16 @@ export default function PoemsPage() {
         },
         author: {
           "@id": `${siteConfig.url}/#person`,
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: poemsData.length,
+          itemListElement: poemsData.map((poem, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            url: getCanonicalUrl(`/poems/${poem.slug}/`),
+            name: poem.title,
+          })),
         },
       },
       {

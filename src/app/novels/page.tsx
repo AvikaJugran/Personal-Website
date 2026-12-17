@@ -8,6 +8,12 @@ const collection = literaryCollections.find((c) => c.slug === "novels")!;
 export const metadata: Metadata = {
   title: collection.title,
   description: `${collection.longDescription} Published on ${siteConfig.name}'s official literary archive.`,
+  keywords: [
+    `${siteConfig.name} novels`,
+    `${siteConfig.name} fiction`,
+    "You Are the Reason",
+    `You Are the Reason ${siteConfig.name}`,
+  ],
   alternates: {
     canonical: getCanonicalUrl(collection.href),
   },

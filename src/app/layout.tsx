@@ -6,7 +6,7 @@ import {
   Playfair_Display,
 } from "next/font/google";
 import "./globals.css";
-import { siteConfig } from "@/config/site";
+import { getCanonicalUrl, siteConfig } from "@/config/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
@@ -118,7 +118,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           "@type": "Country",
           name: "India",
         },
-        sameAs: siteConfig.socialPlaceholders.map((s) => s.href),
+        sameAs: [
+          ...siteConfig.socialPlaceholders.map((s) => s.href),
+          "https://medium.com/@avikawrites17",
+        ],
+        mainEntityOfPage: getCanonicalUrl("/"),
+        knowsLanguage: ["English", "Hindi"],
         knowsAbout: [
           "Literature",
           "Poetry",

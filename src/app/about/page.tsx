@@ -233,6 +233,40 @@ Writing is not merely an artistic pursuit; it is a way of preserving experiences
                 ))}
               </ul>
             </div>
+
+            {/* Literary Profiles & Publications (Backlinks + rel="me" verification) */}
+            <div className="mt-12 border-t border-[var(--border-stone)] pt-10">
+              <h2 className="editorial-label text-[var(--accent-slate)]">
+                Publications &amp; Literary Profiles
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-walnut)]">
+                Read {siteConfig.name}&rsquo;s poems, essays, and literary
+                updates across her official external profiles:
+              </p>
+
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {siteConfig.socialPlaceholders.map((social) => (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      className="flex items-center justify-between border border-[var(--border-stone)] px-5 py-3.5 text-sm text-[var(--text-charcoal)] transition-colors hover:border-[var(--accent-gold)] hover:bg-[var(--bg-parchment)]/50 hover:text-[var(--accent-burgundy)]"
+                    >
+                      <span>
+                        {siteConfig.name} on {social.label}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-xs text-[var(--accent-gold)]"
+                      >
+                        &rarr;
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
         </div>

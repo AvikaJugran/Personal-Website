@@ -35,6 +35,13 @@ export async function generateMetadata({
   return {
     title: poem.title,
     description: `${poem.excerpt} — Original poetry by ${siteConfig.name}.`,
+    keywords: [
+      poem.title,
+      `${poem.title} poem`,
+      `${poem.title} by ${siteConfig.name}`,
+      `${siteConfig.name} poetry`,
+      `${siteConfig.name} poems`,
+    ],
     alternates: {
       canonical,
     },
@@ -74,6 +81,16 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
   const prevPoem = index > 0 ? poemsData[index - 1] : null;
   const nextPoem = index < poemsData.length - 1 ? poemsData[index + 1] : null;
   const canonical = getCanonicalUrl(`/poems/${poem.slug}/`);
+  const ogImage = poem.coverImage || siteConfig.images.hero;
+  const externalUrls = [poem.mediumUrl, poem.substackUrl].filter(
+    (url): url is string => Boolean(url),
+  );
+  const wordCount = poem.stanzas
+    .flat()
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
 
   const poemJsonLd = {
     "@context": "https://schema.org",
@@ -83,7 +100,11 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
         headline: poem.title,
         name: poem.title,
         description: poem.excerpt,
+        genre: "Poetry",
+        image: ogImage,
+        wordCount,
         url: canonical,
+        ...(externalUrls.length > 0 ? { sameAs: externalUrls } : {}),
         author: {
           "@id": `${siteConfig.url}/#person`,
         },
