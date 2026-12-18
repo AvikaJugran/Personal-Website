@@ -332,7 +332,7 @@ export const poemsData: PoemEntry[] = [
     featured: true,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-7e83-7c30-b9c6-2a90b23286b5/theresnogoingback.jpeg",
     coverAlt: "Cover image for There's No Going Back by Avika Jugran",
-    mediumUrl: "https://avikajugran.medium.com/theres-no-going-back-c14d502df48f",
+    mediumUrl: "https://avikajugran.medium.com/theres-no-going-back-aa4a13e43e2c",
     substackUrl: "https://avikajugran.substack.com/p/theres-no-going-back",
   },
 
@@ -375,6 +375,7 @@ export const poemsData: PoemEntry[] = [
     featured: false,
     coverImage: "https://user-cdn.hackclub-assets.com/01a27f05-801a-7b50-b976-ad24c741fdcf/tumhotoh.jpeg",
     coverAlt: "Cover image for Tum Ho Toh by Avika Jugran",
+    mediumUrl: "https://avikajugran.medium.com/tum-ho-toh-0e881e39a52b",
     substackUrl: "https://avikajugran.substack.com/p/tum-ho-toh",
   },
 ];
