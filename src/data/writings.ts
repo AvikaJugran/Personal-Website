@@ -378,4 +378,50 @@ export const poemsData: PoemEntry[] = [
     mediumUrl: "https://avikajugran.medium.com/tum-ho-toh-0e881e39a52b",
     substackUrl: "https://avikajugran.substack.com/p/tum-ho-toh",
   },
+
+  {
+    slug: "you-said-im-not-nerdy-enough-to-understand",
+    plateNumber: "VII",
+    title: "You Said I'm Not Nerdy Enough to Understand",
+    subtitle: "Poetry",
+    excerpt:
+      "You said I am not nerdy enough to understand you. Still I tried to be nerdy enough to understand you.",
+    stanzas: [
+      [
+        "You said I am not nerdy enough to understand you.",
+        "You said I am not nerdy enough to read your thoughts.",
+        "You never speak out loud.",
+      ],
+      [
+        "You said I am not nerdy enough to understand the things that hurt you, but how could I touch wounds you never let me see?",
+      ],
+      [
+        "Still I tried to be nerdy enough to understand you.",
+        "To listen to your silences",
+        "To read your pauses",
+        "To catch the truth between every",
+        "\"I'm alright, don't worry.\"",
+      ],
+      [
+        "Maybe it was easier to blame that",
+        "\"You're not nerdy enough to understand\"",
+        "Because love is not the hard thing.",
+        "It's not complicated which you always make.",
+        "It's about honesty and courage and letting someone stay.",
+      ],
+      [
+        "And the truth is,",
+        "I am just nerdy enough to understand you...",
+      ],
+      [
+        "~ AJ",
+      ],
+    ],
+    dateLabel: "Undated",
+    inLanguage: "en",
+    readingTime: "Est. 1 min read",
+    featured: true,
+    coverImage: "/images/YouSaidIAm NotWorthy Enoughto Understand.jpeg",
+    coverAlt: "Cover image for You Said I'm Not Nerdy Enough to Understand by Avika Jugran",
+  },
 ];
