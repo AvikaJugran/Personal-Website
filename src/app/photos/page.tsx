@@ -20,6 +20,36 @@ const photos = [
     alt: "Avika Jugran literary archive portrait",
     title: "Literary archive portrait",
   },
+  {
+    src: "https://cdn.hackclub.com/01a298cc-336b-79f6-a537-7b13b392cba4/919289657445_s_whatsapp_net-a5ab45b0d24bdea173d4cb2ef6245c75.jpg",
+    alt: "Avika Jugran photo from the literary image archive",
+    title: "Avika Jugran — archive photograph 1",
+  },
+  {
+    src: "https://cdn.hackclub.com/01a298cc-3503-7e56-9640-5ca9f38460de/919289657445_s_whatsapp_net-a5d0de92cecceeeb45df7e88d17953c3.jpg",
+    alt: "Avika Jugran portrait from the literary image archive",
+    title: "Avika Jugran — archive photograph 2",
+  },
+  {
+    src: "https://cdn.hackclub.com/01a298cc-36a3-73ca-89b7-869923e8d210/919289657445_s_whatsapp_net-a50d917396555e7249c1489cc994ebd1.jpg",
+    alt: "Avika Jugran photograph from the official image archive",
+    title: "Avika Jugran — archive photograph 3",
+  },
+  {
+    src: "https://cdn.hackclub.com/01a298cc-383c-76a4-aa57-fee7e1594c58/919289657445_s_whatsapp_net-a5614ade0df6a9e3f12439696da867a6.jpg",
+    alt: "Avika Jugran image from the official literary archive",
+    title: "Avika Jugran — archive photograph 4",
+  },
+  {
+    src: "https://cdn.hackclub.com/01a298cc-39bd-7bd7-90d7-84ef75451b03/919289657445_s_whatsapp_net-a5978b1449cb25a4ca4f4ca42f9ed746.jpg",
+    alt: "Avika Jugran author photograph from the image archive",
+    title: "Avika Jugran — archive photograph 5",
+  },
+  {
+    src: "https://cdn.hackclub.com/01a298cc-3bbc-7534-a125-4be6eacee819/919289657445_s_whatsapp_net-a5169670e28637ea21803958884ea6ef.jpg",
+    alt: "Avika Jugran photo from the official literary archive",
+    title: "Avika Jugran — archive photograph 6",
+  },
   ...poemsData
     .filter((poem) => poem.coverImage)
     .map((poem) => ({
