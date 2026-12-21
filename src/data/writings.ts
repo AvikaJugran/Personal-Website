@@ -421,7 +421,8 @@ export const poemsData: PoemEntry[] = [
     inLanguage: "en",
     readingTime: "Est. 1 min read",
     featured: true,
-    coverImage: "/images/YouSaidIAm NotWorthy Enoughto Understand.jpeg",
+    coverImage:
+      "https://avikajugran.dino.icu/images/YouSaidIAm%20NotWorthy%20Enoughto%20Understand.jpeg",
     coverAlt: "Cover image for You Said I'm Not Nerdy Enough to Understand by Avika Jugran",
     mediumUrl: "https://avikajugran.medium.com/you-said-im-not-nerdy-enough-to-understand-ea56a925c3b2",
     substackUrl: "https://avikajugran.substack.com/p/you-said-im-not-nerdy-enough-to-understand",
