@@ -30,6 +30,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: [siteConfig.images.hero],
     },
+    {
+      url: getCanonicalUrl("/photos/"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [
+        siteConfig.images.hero,
+        siteConfig.images.portrait,
+        siteConfig.images.aboutPreview,
+        ...poemsData.flatMap((poem) => (poem.coverImage ? [poem.coverImage] : [])),
+      ],
+    },
   ];
 
   const poemRoutes: MetadataRoute.Sitemap = poemsData.map((poem) => ({
