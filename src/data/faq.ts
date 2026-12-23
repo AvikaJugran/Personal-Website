@@ -7,7 +7,12 @@ export const authorFaqData: AuthorFaqItem[] = [
   {
     question: "Who is Avika Jugran?",
     answer:
-      "Avika Jugran (also known simply as Avika, and by her initials A.J. or AJ) is an Indian writer, poet, and literary observer. Her work explores original melancholic poetry inspired by real-life experiences, narrative prose, short fiction, essays, and long-form fiction.",
+      "Avika Jugran (also known simply as Avika, and by her initials A.J. or AJ) is a young, passionate Indian poet, writer, and novelist. Her work explores original melancholic poetry inspired by real-life experiences, narrative prose, short fiction, essays, and long-form fiction.",
+  },
+  {
+    question: "What are Avika Jugran's academic and cultural aspirations?",
+    answer:
+      "Avika Jugran aspires to pursue higher education in literature at distinguished British universities, where she hopes to deepen her craft as a poet and novelist while learning more about diverse cultures, histories, and literary traditions from different parts of the world.",
   },
   {
     question: "What does Avika Jugran write about?",

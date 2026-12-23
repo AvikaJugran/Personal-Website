@@ -15,14 +15,22 @@ import {
 } from "@/components/ZineDecorations";
 
 export const metadata: Metadata = {
-  title: "About — Biography",
-  description: `Avika Jugran biography — Indian writer and poet. Explore her literary writing and reflections, original poetry, narrative prose, and short fiction.`,
+  title: "About — Poet, Writer & Novelist Biography",
+  description: `Avika Jugran biography — young, passionate Indian poet, writer, and novelist aspiring to pursue higher education in British universities and explore diverse world cultures.`,
+  keywords: [
+    "Avika Jugran biography",
+    "Avika Jugran poet writer novelist",
+    "young Indian poet",
+    "young Indian novelist",
+    "British universities literature aspirant",
+    "world cultures writer",
+  ],
   alternates: {
     canonical: getCanonicalUrl("/about/"),
   },
   openGraph: {
-    title: `About ${siteConfig.name} — Biography`,
-    description: `Avika Jugran biography — Indian writer and poet sharing original poetry, narrative prose, and literary reflections.`,
+    title: `About ${siteConfig.name} — Poet, Writer & Novelist`,
+    description: `Avika Jugran biography — young, passionate Indian poet, writer, and novelist aspiring to study literature at British universities and explore diverse cultures worldwide.`,
     url: getCanonicalUrl("/about/"),
     type: "profile",
     images: [
@@ -30,14 +38,14 @@ export const metadata: Metadata = {
         url: siteConfig.images.portrait,
         width: 1200,
         height: 1500,
-        alt: "Portrait of Avika Jugran",
+        alt: "Portrait of Avika Jugran — Indian poet, writer, and novelist",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `About ${siteConfig.name}`,
-    description: `Learn about ${siteConfig.name} — writer, reader, and literary observer.`,
+    title: `About ${siteConfig.name} — Poet, Writer & Novelist`,
+    description: `Learn about ${siteConfig.name} — young, passionate Indian poet, writer, and novelist.`,
     images: [siteConfig.images.portrait],
   },
 };
@@ -146,8 +154,8 @@ export default function AboutPage() {
 
               <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-2 border-[var(--text-charcoal)] bg-white shadow-[7px_7px_0_var(--text-charcoal)]">
                 <Image
-                  src="https://user-cdn.hackclub-assets.com/01a27a91-5505-7634-bbd4-43f50478a837/screen_shot_2026-12-15_at_10.07.30_pm.png"
-                  alt="Avika Jugran"
+                  src={siteConfig.images.portrait}
+                  alt="Portrait of Avika Jugran — Indian poet, writer, and novelist"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover grayscale contrast-125"
@@ -189,10 +197,10 @@ export default function AboutPage() {
                 <strong className="font-medium text-[var(--text-charcoal)]">
                   Avika Jugran
                 </strong>{" "}
-                (also known simply as Avika, and by her pen initials A.J.) is an
-                Indian writer and poet whose literary writing and reflections
-                explore original poetry—often melancholic poetry inspired by
-                real-life experiences—alongside narrative prose, short fiction,
+                (also known simply as Avika, and by her pen initials A.J.) is a
+                young, passionate Indian poet, writer, and novelist whose
+                literary work explores original melancholic poetry inspired by
+                real-life experiences alongside narrative prose, short fiction,
                 and long-form novels.
               </p>
 
@@ -217,7 +225,7 @@ export default function AboutPage() {
                   Avika Jugran is a writer, poet, and literary enthusiast whose work draws inspiration from personal experiences, human emotions, memories, and the quieter complexities of life. Her writing is deeply introspective, often carrying a melancholic undertone that finds beauty in longing, solitude, reflection, and the unspoken dimensions of human experience.
 Particularly drawn to poetry, Avika considers writing a language of its own — one capable of expressing what ordinary conversation sometimes cannot. She believes that certain feelings are too profound, complicated, or delicate to be communicated through spoken words, and that poetry offers them a place to exist, take shape, and be understood. Much of her work emerges from real-life experiences, translated into verses and reflections that seek to give meaning to emotions often left unexpressed.
 Her literary interests extend beyond poetry to narrative prose, short fiction, essays, and the exploration of literature as a means of understanding the human condition. Her approach to writing is guided by introspection and emotional honesty, with a particular appreciation for melancholic themes and the subtle relationship between lived experiences and written expression.
-Aspiring to pursue the formal study of literature at a distinguished British university, Avika hopes to deepen her understanding of literary traditions, explore diverse perspectives, and continue developing her own literary voice. Through this digital archive, she seeks to make her original poems, manuscripts, short fiction, and literary reflections accessible to readers beyond geographical boundaries.
+Aspiring to pursue higher education in literature at distinguished British universities, Avika is eager to deepen her understanding of literary traditions, encounter diverse perspectives, and get to know more about various cultures from different parts of the world. Through this digital archive, she seeks to make her original poems, forthcoming novel, short fiction, and literary reflections accessible to readers beyond geographical boundaries.
 Writing is not merely an artistic pursuit; it is a way of preserving experiences, interpreting emotions, and giving words to the things that might otherwise remain unspoken.
                 </em>
               </p>
@@ -249,6 +257,23 @@ Writing is not merely an artistic pursuit; it is a way of preserving experiences
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/photos/"
+                    className="flex items-center justify-between border border-[var(--border-stone)] px-5 py-4 transition-colors hover:border-[var(--accent-gold)] hover:bg-[var(--bg-parchment)]/50"
+                  >
+                    <span className="font-cormorant text-xl font-medium text-[var(--text-charcoal)]">
+                      III. Photos &amp; Visual Archive
+                    </span>
+
+                    <span
+                      aria-hidden="true"
+                      className="text-xs text-[var(--accent-gold)]"
+                    >
+                      &rarr;
+                    </span>
+                  </Link>
+                </li>
               </ul>
             </div>
 

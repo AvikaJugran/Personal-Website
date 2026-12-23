@@ -5,35 +5,45 @@ import { poemsData } from "@/data/writings";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastUpdated = new Date().toISOString().split("T")[0];
+
   const baseRoutes: MetadataRoute.Sitemap = [
     {
       url: getCanonicalUrl("/"),
+      lastModified: lastUpdated,
       changeFrequency: "weekly",
       priority: 1.0,
       images: [siteConfig.images.hero, siteConfig.images.aboutPreview],
     },
     {
       url: getCanonicalUrl("/about/"),
+      lastModified: lastUpdated,
       changeFrequency: "monthly",
       priority: 0.9,
       images: [siteConfig.images.portrait],
     },
     {
       url: getCanonicalUrl("/novels/"),
+      lastModified: lastUpdated,
       changeFrequency: "weekly",
       priority: 0.9,
       images: [siteConfig.images.hero],
     },
     {
       url: getCanonicalUrl("/poems/"),
+      lastModified: lastUpdated,
       changeFrequency: "weekly",
       priority: 0.9,
-      images: [siteConfig.images.hero],
+      images: [
+        siteConfig.images.hero,
+        ...poemsData.flatMap((poem) => (poem.coverImage ? [poem.coverImage] : [])),
+      ],
     },
     {
       url: getCanonicalUrl("/photos/"),
+      lastModified: lastUpdated,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
       images: [
         siteConfig.images.hero,
         siteConfig.images.portrait,

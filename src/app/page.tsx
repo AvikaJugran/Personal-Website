@@ -19,13 +19,16 @@ import {
 } from "@/components/ZineDecorations";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — Writer. Reader. Observer.`,
+  title: `${siteConfig.name} — Poet. Writer. Novelist.`,
   description: siteConfig.description,
   alternates: {
     canonical: getCanonicalUrl("/"),
+    types: {
+      "text/plain": getCanonicalUrl("/llms.txt").replace(/\/$/, ""),
+    },
   },
   openGraph: {
-    title: `${siteConfig.name} — Writer. Reader. Observer.`,
+    title: `${siteConfig.name} — Poet. Writer. Novelist.`,
     description: siteConfig.description,
     url: getCanonicalUrl("/"),
     images: [
@@ -33,13 +36,13 @@ export const metadata: Metadata = {
         url: siteConfig.images.hero,
         width: 1200,
         height: 1600,
-        alt: "Avika Jugran — Writer, reader, and literary observer",
+        alt: "Avika Jugran — Young Indian poet, writer, and novelist",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Writer. Reader. Observer.`,
+    title: `${siteConfig.name} — Poet. Writer. Novelist.`,
     description: siteConfig.description,
     images: [siteConfig.images.hero],
   },
@@ -55,7 +58,7 @@ export default function HomePage() {
         "@type": "WebPage",
         "@id": `${siteConfig.url}/#webpage`,
         url: getCanonicalUrl("/"),
-        name: `${siteConfig.name} — Writer. Reader. Observer.`,
+        name: `${siteConfig.name} — Poet. Writer. Novelist.`,
         description: siteConfig.description,
         isPartOf: {
           "@id": `${siteConfig.url}/#website`,
@@ -129,7 +132,7 @@ export default function HomePage() {
               <div className="relative z-20 -mr-4 h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-white bg-[#05B82C] shadow-[4px_4px_0_rgba(34,26,23,0.2)] sm:h-28 sm:w-28">
                 <Image
                   src={siteConfig.images.hero}
-                  alt="Avika Jugran — Writer, reader, and literary observer"
+                  alt="Avika Jugran — Young Indian poet, writer, and novelist"
                   fill
                   priority
                   sizes="112px"
@@ -176,15 +179,17 @@ export default function HomePage() {
               <h2 className="zine-pill text-xl sm:text-2xl">Profile</h2>
               <div className="mt-5 space-y-4 text-base font-medium leading-relaxed text-[#D93814]">
                 <p>
-                  Avika Jugran (also known as Avika) is an Indian writer, poet,
-                  and quiet observer drawn to the enduring architecture of
-                  language — how a single sentence can preserve a fleeting mood,
-                  a forgotten room, or an entire moral world.
+                  Avika Jugran (also known as Avika) is a young, passionate
+                  Indian poet, writer, and novelist drawn to the enduring
+                  architecture of language — how a single sentence can preserve
+                  a fleeting mood, a forgotten room, or an entire moral world.
                 </p>
                 <p>
-                  This website serves as her literary archive: a calm, permanent
-                  home for novels in progress, poetry, short prose, critical
-                  essays, and notes gathered from a life spent reading closely.
+                  Aspiring to pursue higher education in literature at British
+                  universities and immerse herself in diverse cultures from
+                  different parts of the world, she keeps this literary archive
+                  as a home for her poetry, forthcoming novel, essays, and
+                  cross-cultural reflections.
                 </p>
               </div>
               <div className="mt-5">
@@ -229,7 +234,7 @@ export default function HomePage() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-2 border-[var(--text-charcoal)] bg-white shadow-[8px_8px_0_var(--text-charcoal)]">
               <Image
                 src={siteConfig.images.aboutPreview}
-                alt="Portrait of writer Avika Jugran"
+                alt="Portrait of young Indian poet, writer, and novelist Avika Jugran"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover grayscale contrast-125"

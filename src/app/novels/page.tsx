@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description: `${collection.longDescription} Published on ${siteConfig.name}'s official literary archive.`,
   keywords: [
     `${siteConfig.name} novels`,
+    `${siteConfig.name} novelist`,
     `${siteConfig.name} fiction`,
     "You Are the Reason",
     `You Are the Reason ${siteConfig.name}`,
@@ -52,7 +53,7 @@ export default function NovelsPage() {
     },
     url: getCanonicalUrl("/novels/"),
     description:
-      "Forthcoming novel by Indian writer and poet Avika Jugran.",
+      "Forthcoming novel by young, passionate Indian poet, writer, and novelist Avika Jugran.",
     inLanguage: "en",
   };
 

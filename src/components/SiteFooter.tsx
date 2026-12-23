@@ -39,6 +39,14 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/photos/"
+                    className="font-fredoka text-sm font-medium text-white/95 transition-colors hover:text-[#FFCA08]"
+                  >
+                    Photos
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>

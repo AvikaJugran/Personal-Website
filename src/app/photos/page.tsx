@@ -7,48 +7,48 @@ import { JsonLd } from "@/components/JsonLd";
 const photos = [
   {
     src: siteConfig.images.hero,
-    alt: "Avika Jugran, writer and poet",
-    title: "Avika Jugran",
+    alt: "Avika Jugran — young Indian poet, writer, and novelist",
+    title: "Avika Jugran — Poet, Writer & Novelist",
   },
   {
     src: siteConfig.images.portrait,
-    alt: "Portrait of Avika Jugran",
+    alt: "Portrait of Avika Jugran, Indian poet, writer, and novelist",
     title: "Portrait of Avika Jugran",
   },
   {
     src: siteConfig.images.aboutPreview,
-    alt: "Avika Jugran literary archive portrait",
+    alt: "Avika Jugran literary archive portrait — aspiring British university literature student",
     title: "Literary archive portrait",
   },
   {
     src: "https://cdn.hackclub.com/01a298cc-336b-79f6-a537-7b13b392cba4/919289657445_s_whatsapp_net-a5ab45b0d24bdea173d4cb2ef6245c75.jpg",
-    alt: "Avika Jugran photo from the literary image archive",
-    title: "Avika Jugran — archive photograph 1",
+    alt: "Avika Jugran — young Indian poet and writer portrait",
+    title: "Avika Jugran — Poet & Writer Portrait 1",
   },
   {
     src: "https://cdn.hackclub.com/01a298cc-3503-7e56-9640-5ca9f38460de/919289657445_s_whatsapp_net-a5d0de92cecceeeb45df7e88d17953c3.jpg",
-    alt: "Avika Jugran portrait from the literary image archive",
-    title: "Avika Jugran — archive photograph 2",
+    alt: "Avika Jugran — novelist and literary observer portrait",
+    title: "Avika Jugran — Author Portrait 2",
   },
   {
     src: "https://cdn.hackclub.com/01a298cc-36a3-73ca-89b7-869923e8d210/919289657445_s_whatsapp_net-a50d917396555e7249c1489cc994ebd1.jpg",
-    alt: "Avika Jugran photograph from the official image archive",
-    title: "Avika Jugran — archive photograph 3",
+    alt: "Avika Jugran — Indian writer and poet official photograph",
+    title: "Avika Jugran — Literary Archive Portrait 3",
   },
   {
     src: "https://cdn.hackclub.com/01a298cc-383c-76a4-aa57-fee7e1594c58/919289657445_s_whatsapp_net-a5614ade0df6a9e3f12439696da867a6.jpg",
-    alt: "Avika Jugran image from the official literary archive",
-    title: "Avika Jugran — archive photograph 4",
+    alt: "Avika Jugran — poet, writer, and novelist visual archive",
+    title: "Avika Jugran — Author Photograph 4",
   },
   {
     src: "https://cdn.hackclub.com/01a298cc-39bd-7bd7-90d7-84ef75451b03/919289657445_s_whatsapp_net-a5978b1449cb25a4ca4f4ca42f9ed746.jpg",
-    alt: "Avika Jugran author photograph from the image archive",
-    title: "Avika Jugran — archive photograph 5",
+    alt: "Avika Jugran — young writer and poetry author photograph",
+    title: "Avika Jugran — Author Photograph 5",
   },
   {
     src: "https://cdn.hackclub.com/01a298cc-3bbc-7534-a125-4be6eacee819/919289657445_s_whatsapp_net-a5169670e28637ea21803958884ea6ef.jpg",
-    alt: "Avika Jugran photo from the official literary archive",
-    title: "Avika Jugran — archive photograph 6",
+    alt: "Avika Jugran — literary archive portrait and visual study",
+    title: "Avika Jugran — Author Photograph 6",
   },
   ...poemsData
     .filter((poem) => poem.coverImage)
@@ -62,12 +62,13 @@ const photos = [
 export const metadata: Metadata = {
   title: "Photos & Image Archive",
   description:
-    "A photo and image archive of Avika Jugran, writer and poet, including portraits and original poetry cover artwork.",
+    "Official photo and image archive of Avika Jugran — young Indian poet, writer, and novelist — featuring author portraits and original poetry cover artwork.",
   keywords: [
     "Avika Jugran photos",
     "Avika Jugran images",
     "Avika Jugran portrait",
     "Avika Jugran poet photos",
+    "Avika Jugran novelist photos",
     "Avika Jugran poetry artwork",
   ],
   alternates: { canonical: getCanonicalUrl("/photos/") },
@@ -78,6 +79,13 @@ export const metadata: Metadata = {
     url: getCanonicalUrl("/photos/"),
     type: "website",
     images: photos.slice(0, 3).map((photo) => ({ url: photo.src, alt: photo.alt })),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Photos & Image Archive | ${siteConfig.name}`,
+    description:
+      "Portraits, poetry artwork, and images from the official Avika Jugran literary archive.",
+    images: [photos[0].src],
   },
 };
 
@@ -91,20 +99,42 @@ export default function PhotosPage() {
 
   const galleryJsonLd = {
     "@context": "https://schema.org",
-    "@type": "ImageGallery",
-    name: `Photos & Image Archive of ${siteConfig.name}`,
-    description: metadata.description,
-    url: getCanonicalUrl("/photos/"),
-    author: { "@id": `${siteConfig.url}/#person` },
-    image: photos.map((photo) => ({
-      "@type": "ImageObject",
-      contentUrl: photo.src,
-      url: photo.src,
-      name: photo.title,
-      caption: photo.alt,
-      creator: { "@id": `${siteConfig.url}/#person` },
-      ...imageRights,
-    })),
+    "@graph": [
+      {
+        "@type": "ImageGallery",
+        name: `Photos & Image Archive of ${siteConfig.name}`,
+        description: metadata.description,
+        url: getCanonicalUrl("/photos/"),
+        author: { "@id": `${siteConfig.url}/#person` },
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        image: photos.map((photo) => ({
+          "@type": "ImageObject",
+          contentUrl: photo.src,
+          url: photo.src,
+          name: photo.title,
+          caption: photo.alt,
+          creator: { "@id": `${siteConfig.url}/#person` },
+          ...imageRights,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: getCanonicalUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Photos",
+            item: getCanonicalUrl("/photos/"),
+          },
+        ],
+      },
+    ],
   };
 
   return (

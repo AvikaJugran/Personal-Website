@@ -6,18 +6,18 @@ export interface NavItem {
 export const siteConfig = {
   name: "Avika Jugran",
   wordmark: "AVIKA JUGRAN",
-  tagline: "Writer. Reader. Observer.",
+  tagline: "Poet. Writer. Novelist.",
   subtitle:
-    "Exploring literature, poetry, stories and the ideas that make us human.",
+    "Young, passionate Indian poet, writer, and novelist exploring literature, world cultures, and the quiet depths of human experience.",
   description:
-    "The official website of Avika Jugran, writer and poet. Explore her literary works, poetry, essays, novels, and biographical archive, featuring her writing, reflections, and literary journey.",
+    "The official literary archive of Avika Jugran — a young, passionate Indian poet, writer, and novelist. Explore her original poetry, forthcoming novel You Are the Reason, essays, and literary journey toward British universities and diverse world cultures.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     "https://avikajugran.vercel.app",
   author: {
     name: "Avika Jugran",
     alternateName: "Avika Jugran",
-    role: "Writer, Reader & Literary Observer",
+    role: "Poet, Writer & Novelist",
     email: "avikawrites17@gmail.com",
   },
   images: {
@@ -38,7 +38,6 @@ export const siteConfig = {
     { label: "Medium", href: "https://avikajugran.medium.com/" },
     { label: "Instagram", href: "https://www.instagram.com/avikawritess/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/avikajugran/" },
-    { label: "Alternative Website", href: "https://avikajugran.dino.icu/" },
   ],
 } as const;
 

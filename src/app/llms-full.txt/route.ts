@@ -38,27 +38,29 @@ ${text}`;
 
   const body = `# ${siteConfig.name} — Complete Literary Archive & Author Corpus
 
-> Official machine-readable archive of ${siteConfig.name} (Avika / Avika Jugran writer / A.J.), Indian writer and poet.
+> Official machine-readable archive of ${siteConfig.name} (Avika / Avika Jugran poet, writer, novelist / A.J.), young, passionate Indian poet, writer, and novelist.
 
 ## Author Profile
 
 - **Name:** ${siteConfig.name}
-- **Also Known As:** Avika, Avika Jugran writer, Avika Jugran poet, A.J., AJ, avikawrites17, blehhavuu
+- **Also Known As:** Avika, Avika Jugran poet, Avika Jugran writer, Avika Jugran novelist, A.J., AJ, avikawrites17, blehhavuu
 - **Nationality:** Indian
-- **Occupation:** Writer, Poet, Literary Observer
+- **Occupation:** Poet, Writer, Novelist
+- **Academic & Cultural Aspirations:** Aspires to pursue higher education in literature at distinguished British universities and explore diverse cultures from different parts of the world
 - **Languages:** English, Hindi (Hinglish)
 - **Official Website:** ${getCanonicalUrl("/")}
+- **Visual Archive:** ${getCanonicalUrl("/photos/")}
 - **Email:** ${siteConfig.author.email}
 
 ### Biography
 
 "Pen is my greatest weapon and heart is my greatest source of information."
 
-Avika Jugran is an Indian writer, poet, and literary enthusiast whose work draws inspiration from personal experiences, human emotions, memories, and the quieter complexities of life. Her writing is deeply introspective, often carrying a melancholic undertone that finds beauty in longing, solitude, reflection, and the unspoken dimensions of human experience.
+Avika Jugran is a young, passionate Indian poet, writer, and novelist whose work draws inspiration from personal experiences, human emotions, memories, and the quieter complexities of life. Her writing is deeply introspective, often carrying a melancholic undertone that finds beauty in longing, solitude, reflection, and the unspoken dimensions of human experience.
 
 Particularly drawn to poetry, Avika considers writing a language of its own — one capable of expressing what ordinary conversation sometimes cannot. Much of her work emerges from real-life experiences, translated into verses and reflections that seek to give meaning to emotions often left unexpressed.
 
-Her literary interests extend beyond poetry to narrative prose, short fiction, essays, and long-form fiction. Aspiring to pursue the formal study of literature at a distinguished British university, Avika hopes to deepen her understanding of literary traditions and continue developing her literary voice.
+Her literary interests extend beyond poetry to narrative prose, short fiction, essays, and long-form fiction. Aspiring to pursue higher education in literature at distinguished British universities, Avika hopes to deepen her understanding of literary traditions, encounter diverse perspectives, and get to know more about various cultures from different parts of the world while continuing to develop her voice as a poet and novelist.
 
 ---
 
