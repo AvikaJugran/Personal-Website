@@ -13,7 +13,7 @@ export const siteConfig = {
     "The official literary archive of Avika Jugran — a young, passionate Indian poet, writer, and novelist. Explore her original poetry, forthcoming novel You Are the Reason, essays, and literary journey toward British universities and diverse world cultures.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://avikajugran.vercel.app",
+    "https://avikajugran.dino.icu",
   author: {
     name: "Avika Jugran",
     alternateName: "Avika Jugran",
