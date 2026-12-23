@@ -82,6 +82,13 @@ export const metadata: Metadata = {
 };
 
 export default function PhotosPage() {
+  const imageRights = {
+    copyrightNotice: `© ${new Date().getFullYear()} ${siteConfig.author.name}. All rights reserved.`,
+    creditText: siteConfig.author.name,
+    license: getCanonicalUrl("/photos/#image-usage"),
+    acquireLicensePage: getCanonicalUrl("/photos/#image-usage"),
+  };
+
   const galleryJsonLd = {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
@@ -96,6 +103,7 @@ export default function PhotosPage() {
       name: photo.title,
       caption: photo.alt,
       creator: { "@id": `${siteConfig.url}/#person` },
+      ...imageRights,
     })),
   };
 
@@ -110,6 +118,10 @@ export default function PhotosPage() {
           </h1>
           <p className="mt-5 max-w-2xl font-eb-garamond text-xl italic leading-relaxed text-[var(--text-walnut)] sm:text-2xl">
             Portraits, poetry artwork, and selected images from the literary world of {siteConfig.name}.
+          </p>
+
+          <p id="image-usage" className="mt-6 max-w-2xl text-sm leading-relaxed text-[var(--text-walnut)]">
+            Images © {new Date().getFullYear()} {siteConfig.author.name}. All rights reserved. For permission to use an image, please contact the author.
           </p>
 
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
