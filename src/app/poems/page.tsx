@@ -91,48 +91,45 @@ export default function PoemsPage() {
     <>
       <JsonLd data={collectionJsonLd} />
 
-      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <section className="border-b-2 border-[var(--text-charcoal)] py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-xs tracking-[0.14em] text-[var(--text-walnut)] uppercase">
+            <ol className="flex items-center gap-2 font-fredoka text-xs font-semibold tracking-wider text-[var(--text-walnut)] uppercase">
               <li>
                 <Link
                   href="/"
-                  className="transition-colors hover:text-[var(--accent-gold)]"
+                  className="transition-colors hover:text-[#F2380F]"
                 >
                   Home
                 </Link>
               </li>
-              <li aria-hidden="true" className="text-[var(--accent-gold)]">
+              <li aria-hidden="true" className="text-[#F2380F]">
                 /
               </li>
-              <li aria-current="page" className="text-[var(--accent-burgundy)]">
+              <li aria-current="page" className="text-[#1747FF]">
                 Poems
               </li>
             </ol>
           </nav>
 
-          <div className="flex items-baseline gap-4">
-            <span className="font-cormorant text-2xl italic text-[var(--accent-gold)]">
-              {collection.romanNumeral}.
+          <div className="flex items-center gap-3">
+            <span className="zine-pill text-xs uppercase tracking-wider">
+              {collection.romanNumeral}. {collection.accentLabel}
             </span>
-            <p className="editorial-label text-[var(--accent-burgundy)]">
-              {collection.accentLabel}
-            </p>
           </div>
 
-          <h1 className="mt-4 font-cormorant text-[clamp(2.5rem,5vw,4.25rem)] font-medium leading-[1.08] tracking-tight text-[var(--text-charcoal)] text-balance">
+          <h1 className="mt-5 font-fredoka text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.04] tracking-tight text-[#F2380F] text-balance">
             {collection.title}
           </h1>
 
-          <p className="mt-6 max-w-2xl font-eb-garamond text-xl italic leading-relaxed text-[var(--text-walnut)] text-pretty sm:text-2xl">
+          <p className="mt-4 max-w-2xl font-caveat text-2xl font-bold leading-snug text-[#1747FF] sm:text-3xl">
             {collection.longDescription}
           </p>
         </div>
       </section>
 
-      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-parchment)]/35 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <section className="border-b-2 border-[var(--text-charcoal)] py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
           <PoemsArchiveClient poems={poemsData} />
         </div>
       </section>

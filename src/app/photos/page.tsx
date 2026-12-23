@@ -110,13 +110,13 @@ export default function PhotosPage() {
   return (
     <>
       <JsonLd data={galleryJsonLd} />
-      <section className="border-b border-[var(--border-stone)] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-          <p className="editorial-label text-[var(--accent-burgundy)]">Visual Archive</p>
-          <h1 className="mt-4 max-w-3xl font-cormorant text-[clamp(2.8rem,6vw,5.25rem)] font-medium leading-[1.02] tracking-tight">
+      <section className="border-b-2 border-[var(--text-charcoal)] py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+          <p className="zine-pill text-xs uppercase tracking-wider">Visual Archive</p>
+          <h1 className="mt-5 max-w-3xl font-fredoka text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[1.04] tracking-tight text-[#F2380F]">
             Photos &amp; Image Archive
           </h1>
-          <p className="mt-5 max-w-2xl font-eb-garamond text-xl italic leading-relaxed text-[var(--text-walnut)] sm:text-2xl">
+          <p className="mt-4 max-w-2xl font-caveat text-2xl font-bold leading-snug text-[#1747FF] sm:text-3xl">
             Portraits, poetry artwork, and selected images from the literary world of {siteConfig.name}.
           </p>
 
@@ -124,19 +124,19 @@ export default function PhotosPage() {
             Images © {new Date().getFullYear()} {siteConfig.author.name}. All rights reserved. For permission to use an image, please contact the author.
           </p>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {photos.map((photo, index) => (
-              <figure key={`${photo.src}-${index}`} className="group border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-3">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[var(--bg-ivory)]">
+              <figure key={`${photo.src}-${index}`} className="zine-card group p-3">
+                <div className="relative aspect-[4/5] overflow-hidden border-2 border-[var(--text-charcoal)] bg-[var(--bg-parchment)]">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition duration-500 group-hover:scale-[1.02]"
+                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
-                <figcaption className="px-2 pb-1 pt-4 font-cormorant text-xl text-[var(--text-charcoal)]">
+                <figcaption className="pt-3.5 font-fredoka text-lg font-semibold text-[var(--text-charcoal)]">
                   {photo.title}
                 </figcaption>
               </figure>

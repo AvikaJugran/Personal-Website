@@ -57,53 +57,50 @@ export function CollectionPageTemplate({
     <>
       <JsonLd data={collectionJsonLd} />
 
-      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-16 sm:py-20 lg:py-24">
+      <section className="border-b-2 border-[var(--text-charcoal)] py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-xs tracking-[0.14em] text-[var(--text-walnut)] uppercase">
+            <ol className="flex items-center gap-2 font-fredoka text-xs font-semibold tracking-wider text-[var(--text-walnut)] uppercase">
               <li>
                 <Link
                   href="/"
-                  className="transition-colors hover:text-[var(--accent-gold)]"
+                  className="transition-colors hover:text-[#F2380F]"
                 >
                   Home
                 </Link>
               </li>
-              <li aria-hidden="true" className="text-[var(--accent-gold)]">
+              <li aria-hidden="true" className="text-[#F2380F]">
                 /
               </li>
-              <li aria-current="page" className="text-[var(--accent-burgundy)]">
+              <li aria-current="page" className="text-[#1747FF]">
                 {collection.title}
               </li>
             </ol>
           </nav>
 
-          <div className="flex items-baseline gap-4">
-            <span className="font-cormorant text-2xl italic text-[var(--accent-gold)]">
-              {collection.romanNumeral}.
+          <div className="flex items-center gap-3">
+            <span className="zine-pill text-xs uppercase tracking-wider">
+              {collection.romanNumeral}. {collection.accentLabel}
             </span>
-            <p className="editorial-label text-[var(--accent-burgundy)]">
-              {collection.accentLabel}
-            </p>
           </div>
 
-          <h1 className="mt-4 font-cormorant text-[clamp(2.5rem,5vw,4.25rem)] font-medium leading-[1.08] tracking-tight text-[var(--text-charcoal)] text-balance">
+          <h1 className="mt-5 font-fredoka text-[clamp(2.5rem,5vw,4.25rem)] font-bold leading-[1.04] tracking-tight text-[#F2380F] text-balance">
             {collection.title}
           </h1>
 
-          <p className="mt-6 max-w-2xl font-eb-garamond text-xl italic leading-relaxed text-[var(--text-walnut)] text-pretty sm:text-2xl">
+          <p className="mt-4 max-w-2xl font-caveat text-2xl font-bold leading-snug text-[#1747FF] sm:text-3xl">
             {collection.longDescription}
           </p>
         </div>
       </section>
 
-      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-parchment)]/45 py-16 sm:py-20">
+      <section className="border-b-2 border-[var(--text-charcoal)] py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
-          <div className="border border-[var(--border-stone)] bg-[var(--bg-ivory)] p-8 sm:p-12">
-            <p className="editorial-label text-[var(--accent-gold)]">
+          <div className="zine-card p-8 sm:p-12">
+            <p className="inline-block rounded-full bg-[#FFCA08] px-4 py-1 font-fredoka text-xs font-bold tracking-wider text-[var(--text-charcoal)] uppercase">
               Archive Status — Placeholder
             </p>
-            <h2 className="mt-3 font-playfair text-2xl font-medium text-[var(--text-charcoal)] sm:text-3xl">
+            <h2 className="mt-4 font-fredoka text-2xl font-bold text-[var(--text-charcoal)] sm:text-3xl">
               {collection.emptyStateHeading}
             </h2>
             <p className="mt-4 max-w-prose text-base leading-relaxed text-[var(--text-walnut)] text-pretty">
@@ -118,7 +115,7 @@ export function CollectionPageTemplate({
               {collection.forthcomingSlots.map((slot) => (
                 <div
                   key={slot.label}
-                  className="border border-dashed border-[var(--border-stone)] bg-[var(--bg-parchment)]/40 p-6"
+                  className="border-l-2 border-[var(--accent-gold)] bg-[var(--bg-parchment)]/50 p-6"
                 >
                   <p className="editorial-label text-[11px] text-[var(--accent-burgundy)]">
                     {slot.label}

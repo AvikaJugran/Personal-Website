@@ -102,78 +102,72 @@ export function PoemsArchiveClient({ poems }: PoemsArchiveClientProps) {
         id="panel-poems"
         role="tabpanel"
         aria-labelledby={activeTab === "featured" ? "tab-featured" : "tab-all"}
-        className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
+        className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
       >
         {visiblePoems.map((poem) => (
           <article key={poem.slug} className="group flex">
             <Link
               href={`/poems/${poem.slug}/`}
-              className="flex w-full flex-col border border-[var(--border-stone)] bg-[var(--bg-ivory)] transition-colors duration-200 hover:border-[var(--accent-gold)] hover:bg-[var(--bg-parchment)]/45"
+              className="zine-card flex w-full flex-col p-4"
             >
               {/* Vertical Cover Image / Placeholder */}
-              <div className="border-b border-[var(--border-stone)] bg-[var(--bg-parchment)]/65 p-4">
-                <div className="relative aspect-[3/4] w-full overflow-hidden border border-[var(--border-stone)] bg-[var(--bg-ivory)]">
-                  {poem.coverImage ? (
-                    <Image
-                      src={poem.coverImage}
-                      alt={getPoemCoverAlt(poem)}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-between border border-dashed border-[var(--accent-gold)]/55 bg-gradient-to-b from-[var(--bg-ivory)] to-[var(--bg-parchment)]/70 p-6 text-center">
-                      <span className="editorial-label text-[10px] text-[var(--accent-gold)]">
-                        {poem.plateNumber}
-                      </span>
+              <div className="relative aspect-[3/4] w-full overflow-hidden border-2 border-[var(--text-charcoal)] bg-[var(--bg-parchment)]">
+                {poem.coverImage ? (
+                  <Image
+                    src={poem.coverImage}
+                    alt={getPoemCoverAlt(poem)}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-between bg-[#FFCA08] p-6 text-center">
+                    <span className="rounded-full bg-[#F2380F] px-3 py-1 font-fredoka text-[10px] font-bold tracking-wider text-white uppercase">
+                      {poem.plateNumber}
+                    </span>
 
-                      <div className="my-auto flex flex-col items-center">
-                        <span
-                          aria-hidden="true"
-                          className="h-2.5 w-2.5 rotate-45 border border-[var(--accent-gold)]"
-                        />
-                        <p className="mt-4 font-cormorant text-xl italic text-[var(--text-charcoal)]">
-                          Cover Image Placeholder
-                        </p>
-                        <p className="mt-1.5 max-w-[18ch] text-[11px] leading-relaxed text-[var(--text-walnut)]">
-                          Vertical artwork or manuscript plate
-                        </p>
-                      </div>
-
-                      <span className="text-[10px] tracking-[0.2em] text-[var(--text-walnut)]/75 uppercase">
-                        Avika Jugran
-                      </span>
+                    <div className="my-auto flex flex-col items-center">
+                      <p className="font-fredoka text-2xl font-bold text-[var(--text-charcoal)]">
+                        {poem.title}
+                      </p>
+                      <p className="mt-2 max-w-[18ch] text-xs font-medium leading-relaxed text-[#D93814]">
+                        {poem.subtitle}
+                      </p>
                     </div>
-                  )}
-                </div>
+
+                    <span className="font-caveat text-lg font-bold text-[#1747FF]">
+                      Avika Jugran
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Poem Details */}
-              <div className="flex flex-1 flex-col justify-between p-6">
+              <div className="flex flex-1 flex-col justify-between pt-5">
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-[11px] tracking-[0.14em] uppercase">
-                    <span className="font-medium text-[var(--accent-burgundy)]">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold tracking-wider uppercase">
+                    <span className="rounded-full bg-[#FFCA08] px-2.5 py-0.5 font-fredoka text-[var(--text-charcoal)]">
                       {poem.plateNumber}
                     </span>
-                    <span className="text-[var(--text-walnut)]">
+                    <span className="text-[#D93814]">
                       {poem.dateLabel}
                     </span>
                   </div>
 
-                  <h2 className="mt-3 font-playfair text-2xl font-medium leading-snug text-[var(--text-charcoal)] text-balance transition-colors group-hover:text-[var(--accent-burgundy)]">
+                  <h2 className="mt-3 font-fredoka text-2xl font-bold leading-snug text-[var(--text-charcoal)] text-balance transition-colors group-hover:text-[#F2380F]">
                     {poem.title}
                   </h2>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
                     {poem.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[var(--border-stone)] pt-4">
-                  <span className="text-xs tracking-[0.12em] text-[var(--text-walnut)] uppercase">
+                <div className="mt-5 flex items-center justify-between border-t-2 border-dashed border-[var(--border-stone)] pt-4">
+                  <span className="text-xs font-semibold tracking-wider text-[var(--text-walnut)] uppercase">
                     {poem.readingTime}
                   </span>
-                  <span className="editorial-link text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase group-hover:text-[var(--accent-gold)]">
+                  <span className="inline-flex items-center gap-1.5 font-fredoka text-xs font-bold tracking-wider text-[#1747FF] uppercase group-hover:text-[#F2380F]">
                     <span>Read Poem</span>
                     <span aria-hidden="true">&rarr;</span>
                   </span>

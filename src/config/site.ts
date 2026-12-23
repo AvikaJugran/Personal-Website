@@ -13,7 +13,7 @@ export const siteConfig = {
     "The official website of Avika Jugran, writer and poet. Explore her literary works, poetry, essays, novels, and biographical archive, featuring her writing, reflections, and literary journey.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://avikajugran.dino.icu",
+    "https://avikajugran.vercel.app",
   author: {
     name: "Avika Jugran",
     alternateName: "Avika Jugran",
@@ -34,11 +34,11 @@ export const siteConfig = {
     { label: "Novels", href: "/novels/" },
   ] satisfies NavItem[],
   socialPlaceholders: [
-    { label: "Alternate Website", href: "https://avikajugran.vercel.app/" },
     { label: "Substack", href: "https://avikajugran.substack.com/" },
     { label: "Medium", href: "https://avikajugran.medium.com/" },
     { label: "Instagram", href: "https://www.instagram.com/avikawritess/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/avikajugran/" },
+    { label: "Alternative Website", href: "https://avikajugran.dino.icu/" },
   ],
 } as const;
 

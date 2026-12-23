@@ -157,9 +157,9 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
     <>
       <JsonLd data={poemJsonLd} />
 
-      <article className="bg-[var(--bg-ivory)]">
+      <article>
         {/* Header */}
-        <header className="border-b border-[var(--border-stone)] py-14 sm:py-20">
+        <header className="border-b-2 border-[var(--text-charcoal)] py-14 sm:py-20">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">
             <nav aria-label="Breadcrumb" className="mb-8">
               <ol className="flex flex-wrap items-center gap-2 text-xs tracking-[0.14em] text-[var(--text-walnut)] uppercase">
@@ -199,22 +199,22 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
                 {poem.plateNumber}
               </span>
               <span aria-hidden="true" className="text-[var(--accent-gold)]">
-                &#9670;
+                &middot;
               </span>
               <span className="text-[var(--text-walnut)]">{poem.dateLabel}</span>
               <span aria-hidden="true" className="text-[var(--accent-gold)]">
-                &#9670;
+                &middot;
               </span>
               <span className="text-[var(--text-walnut)]">
                 {poem.readingTime}
               </span>
             </div>
 
-            <h1 className="mt-5 font-cormorant text-[clamp(2.25rem,5vw,4rem)] font-medium leading-[1.08] tracking-tight text-[var(--text-charcoal)] text-balance">
+            <h1 className="mt-5 font-fredoka text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[1.06] tracking-tight text-[#F2380F] text-balance">
               {poem.title}
             </h1>
 
-            <p className="mt-4 font-eb-garamond text-xl italic text-[var(--text-walnut)]">
+            <p className="mt-4 font-caveat text-2xl font-bold text-[#1747FF]">
               {poem.subtitle} &mdash; by {siteConfig.author.name}
             </p>
           </div>
@@ -224,8 +224,8 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
         <div className="border-b border-[var(--border-stone)] py-16 sm:py-20">
           <div className="mx-auto grid max-w-5xl items-start gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
             <div className="lg:col-span-5">
-              <figure className="border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-4">
-                <div className="relative aspect-[3/4] w-full overflow-hidden border border-[var(--border-stone)] bg-[var(--bg-ivory)]">
+              <figure className="zine-card p-3">
+                <div className="relative aspect-[3/4] w-full overflow-hidden border-2 border-[var(--text-charcoal)] bg-[var(--bg-parchment)]">
                   {poem.coverImage ? (
                     <Image
                       src={poem.coverImage}
@@ -236,20 +236,16 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-between border border-dashed border-[var(--accent-gold)]/55 bg-gradient-to-b from-[var(--bg-ivory)] to-[var(--bg-parchment)]/70 p-8 text-center">
+                    <div className="flex h-full w-full flex-col items-center justify-between border border-[var(--border-stone)] bg-[var(--bg-parchment)]/60 p-8 text-center">
                       <span className="editorial-label text-[10px] text-[var(--accent-gold)]">
                         {poem.plateNumber}
                       </span>
                       <div className="my-auto flex flex-col items-center">
-                        <span
-                          aria-hidden="true"
-                          className="h-3 w-3 rotate-45 border border-[var(--accent-gold)]"
-                        />
-                        <p className="mt-5 font-cormorant text-2xl italic text-[var(--text-charcoal)]">
-                          Cover Image Placeholder
+                        <p className="font-cormorant text-2xl italic text-[var(--text-charcoal)]">
+                          {poem.title}
                         </p>
                         <p className="mt-2 max-w-[22ch] text-xs leading-relaxed text-[var(--text-walnut)]">
-                          Reserved for artwork or photography accompanying this poem.
+                          {poem.subtitle}
                         </p>
                       </div>
                       <span className="text-[10px] tracking-[0.2em] text-[var(--text-walnut)]/75 uppercase">
@@ -260,13 +256,13 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
                 </div>
                 <figcaption className="mt-3 flex items-center justify-between text-[11px] tracking-[0.14em] text-[var(--text-walnut)] uppercase">
                   <span>{poem.plateNumber}</span>
-                  <span className="text-[var(--accent-gold)]">&#9670;</span>
+                  <span>{poem.dateLabel}</span>
                 </figcaption>
               </figure>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="border border-[var(--border-stone)] bg-[var(--bg-parchment)]/35 p-8 sm:p-12">
+              <div className="zine-card p-8 sm:p-12">
                 <div className="space-y-8 font-eb-garamond text-[clamp(1.2rem,2vw,1.45rem)] leading-[1.8] text-[var(--text-charcoal)]">
                   {poem.stanzas.map((stanza, sIdx) => (
                     <p key={sIdx} className="space-y-1.5">

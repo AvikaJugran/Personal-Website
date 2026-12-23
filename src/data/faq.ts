@@ -27,7 +27,7 @@ export const authorFaqData: AuthorFaqItem[] = [
   {
     question: "Where can I read Avika Jugran's poems and writings online?",
     answer:
-      "You can read all of Avika Jugran's published poems and literary archive on her official website at https://avikajugran.dino.icu/ and her alternate website at https://avikajugran.vercel.app/, as well as on her official Substack (avikajugran.substack.com) and Medium (avikajugran.medium.com and @avikawrites17).",
+      "You can read all of Avika Jugran's published poems and literary archive on her official website at https://avikajugran.vercel.app/, as well as on her official Substack (avikajugran.substack.com) and Medium (avikajugran.medium.com and @avikawrites17).",
   },
   {
     question: "How can I contact Avika Jugran for literary or editorial inquiries?",

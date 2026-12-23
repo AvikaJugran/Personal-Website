@@ -9,8 +9,14 @@ import {
   literaryQuotePlaceholder,
   selectedWritingsPlaceholders,
 } from "@/data/writings";
-import { SectionDivider } from "@/components/SectionDivider";
 import { JsonLd } from "@/components/JsonLd";
+import {
+  BlueMoonDoodle,
+  GreenFlowerDoodle,
+  PinkHeartDoodle,
+  TornPaperStrip,
+  YellowStarDoodle,
+} from "@/components/ZineDecorations";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} — Writer. Reader. Observer.`,
@@ -87,140 +93,228 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homePageJsonLd} />
-      {/* B. Editorial Hero Section */}
-      <section className="relative border-b border-[var(--border-stone)] bg-[var(--bg-ivory)]">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:px-8 md:py-24 lg:grid-cols-12 lg:gap-16 lg:px-12 lg:py-28">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="inline-block h-px w-8 bg-[var(--accent-burgundy)]"
-              />
-              <p className="editorial-label text-[var(--accent-burgundy)]">
-                {siteConfig.wordmark}
+      {/* B. Torn-Paper Zine Hero Section */}
+      <section className="relative overflow-hidden border-b-2 border-[var(--text-charcoal)] py-16 sm:py-24 lg:py-28">
+        {/* Decorative kraft cardboard side strips */}
+        <div
+          aria-hidden="true"
+          className="zine-kraft-edge pointer-events-none absolute inset-y-0 left-0 hidden w-4 border-r-2 border-[var(--text-charcoal)] xl:block"
+        />
+        <div
+          aria-hidden="true"
+          className="zine-kraft-edge pointer-events-none absolute inset-y-0 right-0 hidden w-4 border-l-2 border-[var(--text-charcoal)] xl:block"
+        />
+
+        <div className="mx-auto flex max-w-5xl flex-col items-center px-6 text-center sm:px-8 lg:px-12">
+          <div className="relative flex flex-col items-center">
+            <YellowStarDoodle className="pointer-events-none absolute -top-6 -left-8 h-10 w-10 sm:-left-14 sm:h-12 sm:w-12" />
+            <BlueMoonDoodle className="pointer-events-none absolute -top-4 -right-6 h-9 w-9 rotate-12 sm:-right-14 sm:h-12 sm:w-12" />
+
+            {/* Strip 1: Yellow torn paper */}
+            <TornPaperStrip color="yellow" className="-rotate-2">
+              <p className="font-anton text-[clamp(2.4rem,7vw,5.25rem)] leading-[0.95] tracking-wide text-[#F2380F] uppercase">
+                A WRITER&rsquo;S
               </p>
-            </div>
+            </TornPaperStrip>
 
-            <h1 className="mt-6 font-cormorant text-[clamp(2.75rem,5.5vw,5rem)] font-medium leading-[1.05] tracking-[-0.015em] text-[var(--text-charcoal)] text-balance">
-              <span className="block">{siteConfig.name}</span>
-              <span className="mt-2 block text-[0.72em]">{siteConfig.tagline}</span>
-            </h1>
+            {/* Strip 2: Red-Orange torn paper */}
+            <TornPaperStrip color="orange" className="-mt-3 rotate-1 sm:-mt-4">
+              <h1 className="font-fredoka text-[clamp(2.75rem,7.5vw,5.5rem)] font-bold leading-[0.95] tracking-tight text-white">
+                Portfolio
+              </h1>
+            </TornPaperStrip>
 
-            <p className="mt-7 max-w-xl font-eb-garamond text-[clamp(1.25rem,2vw,1.625rem)] italic leading-relaxed text-[var(--text-walnut)] text-pretty">
-              &ldquo;{siteConfig.subtitle}&rdquo;
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-6">
-              <a
-                href="#selected-writings"
-                className="inline-flex min-h-12 items-center gap-3 border border-[var(--text-charcoal)] bg-[var(--text-charcoal)] px-7 py-3.5 text-xs font-medium tracking-[0.18em] text-[var(--bg-ivory)] uppercase transition-colors duration-200 hover:border-[var(--accent-gold)] hover:bg-[var(--surface-dark)] hover:text-[var(--accent-gold)]"
-              >
-                <span>Explore my Writings</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-
-              <Link
-                href="/about/"
-                className="editorial-link py-2 text-xs font-medium tracking-[0.16em] text-[var(--text-walnut)] uppercase hover:text-[var(--accent-burgundy)]"
-              >
-                Read Biography
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <figure className="relative border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-3 sm:p-4">
-              <div className="relative aspect-[3/4] w-full overflow-hidden border border-[var(--border-stone)]">
+            {/* Sticker Portrait + Strip 3: Cobalt Blue torn paper */}
+            <div className="-mt-3 flex flex-col items-center gap-3 sm:-mt-4 sm:flex-row sm:items-center sm:gap-0">
+              <div className="relative z-20 -mr-4 h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-white bg-[#05B82C] shadow-[4px_4px_0_rgba(34,26,23,0.2)] sm:h-28 sm:w-28">
                 <Image
                   src={siteConfig.images.hero}
                   alt="Avika Jugran — Writer, reader, and literary observer"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
+                  sizes="112px"
+                  className="object-cover grayscale contrast-125 mix-blend-multiply"
                 />
               </div>
-              <figcaption className="mt-3 flex items-center justify-between text-[11px] tracking-[0.14em] text-[var(--text-walnut)] uppercase">
-                <span>Hieee</span>
-                <span className="text-[var(--accent-gold)]">&#9670;</span>
-              </figcaption>
-            </figure>
+
+              <TornPaperStrip color="blue" className="rotate-1">
+                <span className="font-caveat text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-none text-[#FFD1E8]">
+                  {siteConfig.name}
+                </span>
+              </TornPaperStrip>
+            </div>
+          </div>
+
+          <p className="mt-10 max-w-xl font-jakarta text-base font-medium leading-relaxed text-[#D93814] sm:text-lg">
+            {siteConfig.tagline} &mdash; {siteConfig.subtitle}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#selected-writings"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--text-charcoal)] bg-[#F2380F] px-7 py-3 font-fredoka text-sm font-semibold tracking-wide text-white shadow-[4px_4px_0_var(--text-charcoal)] transition-transform hover:-translate-y-0.5"
+            >
+              <span>Explore Writings</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <Link
+              href="/about/"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--text-charcoal)] bg-[#FFCA08] px-7 py-3 font-fredoka text-sm font-semibold tracking-wide text-[var(--text-charcoal)] shadow-[4px_4px_0_var(--text-charcoal)] transition-transform hover:-translate-y-0.5"
+            >
+              <span>Read Biography</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* C. Selected Writings */}
-      <section
-        id="selected-writings"
-        className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-20 lg:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-6 border-b border-[var(--border-stone)] pb-8 md:flex-row md:items-end">
+      {/* C. Profile & Collections (Scrapbook Two-Column Spread) */}
+      <section className="border-b-2 border-[var(--text-charcoal)] py-20 lg:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
+          <div className="space-y-10 lg:col-span-6">
             <div>
-              <p className="editorial-label text-[var(--accent-gold)]">
-                Folio &amp; Forthcoming Works
-              </p>
-              <h2 className="mt-3 font-cormorant text-4xl font-medium tracking-tight text-[var(--text-charcoal)] sm:text-5xl">
-                Selected Writings
-              </h2>
+              <h2 className="zine-pill text-xl sm:text-2xl">Profile</h2>
+              <div className="mt-5 space-y-4 text-base font-medium leading-relaxed text-[#D93814]">
+                <p>
+                  Avika Jugran (also known as Avika) is an Indian writer, poet,
+                  and quiet observer drawn to the enduring architecture of
+                  language — how a single sentence can preserve a fleeting mood,
+                  a forgotten room, or an entire moral world.
+                </p>
+                <p>
+                  This website serves as her literary archive: a calm, permanent
+                  home for novels in progress, poetry, short prose, critical
+                  essays, and notes gathered from a life spent reading closely.
+                </p>
+              </div>
+              <div className="mt-5">
+                <Link
+                  href="/about/"
+                  className="inline-flex items-center gap-2 font-fredoka text-sm font-semibold text-[#1747FF] underline decoration-2 underline-offset-4 hover:text-[#F2380F]"
+                >
+                  <span>Read Full Profile</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
-              My favourite pieces I&rsquo;m proud to feature
-            </p>
+
+            <div>
+              <h2 className="zine-pill text-xl sm:text-2xl">
+                Literary Collections
+              </h2>
+              <ul className="mt-6 space-y-5">
+                {literaryCollections.map((collection) => (
+                  <li key={collection.slug} className="group">
+                    <Link href={collection.href} className="block">
+                      <p className="font-fredoka text-lg font-bold text-[#D93814] transition-colors group-hover:text-[#1747FF]">
+                        {collection.title} &middot; {collection.accentLabel}{" "}
+                        <span aria-hidden="true">&rarr;</span>
+                      </p>
+                      <p className="mt-1 text-sm leading-relaxed text-[#B53516]">
+                        {collection.shortDescription}
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div className="mt-12 grid gap-px border border-[var(--border-stone)] bg-[var(--border-stone)] md:grid-cols-2">
+          <div className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none">
+            <BlueMoonDoodle className="pointer-events-none absolute -top-6 left-4 z-10 h-12 w-12" />
+            <GreenFlowerDoodle className="pointer-events-none absolute top-10 -right-2 z-10 h-14 w-14 sm:right-2" />
+            <YellowStarDoodle className="pointer-events-none absolute bottom-20 -left-4 z-10 h-12 w-12" />
+            <PinkHeartDoodle className="pointer-events-none absolute right-2 bottom-10 z-10 h-11 w-11 rotate-12" />
+
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-2 border-[var(--text-charcoal)] bg-white shadow-[8px_8px_0_var(--text-charcoal)]">
+              <Image
+                src={siteConfig.images.aboutPreview}
+                alt="Portrait of writer Avika Jugran"
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover grayscale contrast-125"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* D. Selected Writings */}
+      <section
+        id="selected-writings"
+        className="border-b-2 border-[var(--text-charcoal)] py-20 lg:py-24"
+      >
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+          <div className="flex flex-col justify-between gap-4 pb-8 md:flex-row md:items-end">
+            <div>
+              <h2 className="zine-pill text-2xl sm:text-3xl">
+                Selected Writings
+              </h2>
+              <p className="mt-4 font-caveat text-2xl font-bold text-[#1747FF]">
+                My favourite pieces I&rsquo;m proud to feature
+              </p>
+            </div>
+            <Link
+              href="/poems/"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--text-charcoal)] bg-[#FFCA08] px-5 py-2 font-fredoka text-xs font-bold tracking-wider text-[var(--text-charcoal)] uppercase shadow-[3px_3px_0_var(--text-charcoal)] transition-transform hover:-translate-y-0.5"
+            >
+              <span>View All Poems</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-8 md:grid-cols-2">
             {getFeaturedPoems().map((poem) => (
               <article
                 key={poem.slug}
-                className="group flex flex-col justify-between bg-[var(--bg-ivory)] p-8 transition-colors duration-200 hover:bg-[var(--bg-parchment)]/60 sm:p-10"
+                className="zine-card group flex flex-col justify-between p-6 sm:p-8"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Link
-                      href="/poems/"
-                      className="editorial-label text-[var(--accent-burgundy)] transition-colors hover:text-[var(--accent-gold)]"
-                    >
-                      Poetry &middot; Featured
-                    </Link>
-                    <span className="text-xs tracking-[0.12em] text-[var(--text-walnut)] uppercase">
-                      {poem.dateLabel}
-                    </span>
-                  </div>
-
                   {poem.coverImage && (
                     <Link
                       href={`/poems/${poem.slug}/`}
-                      className="mt-5 block border border-[var(--border-stone)] bg-[var(--bg-parchment)]/65 p-2.5"
+                      className="block overflow-hidden border-2 border-[var(--text-charcoal)] bg-[var(--bg-parchment)]"
                     >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--border-stone)] bg-[var(--bg-ivory)]">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden">
                         <Image
                           src={poem.coverImage}
                           alt={getPoemCoverAlt(poem)}
                           fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                          sizes="(max-width: 768px) 100vw, 48vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     </Link>
                   )}
 
-                  <h3 className="mt-5 font-playfair text-2xl font-medium leading-snug text-[var(--text-charcoal)] text-balance transition-colors group-hover:text-[var(--accent-burgundy)]">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+                    <Link
+                      href="/poems/"
+                      className="rounded-full bg-[#FFCA08] px-3 py-0.5 font-fredoka text-[11px] font-bold tracking-wider text-[var(--text-charcoal)] uppercase"
+                    >
+                      Poetry &middot; Featured
+                    </Link>
+                    <span className="text-xs font-semibold tracking-wider text-[#D93814] uppercase">
+                      {poem.dateLabel}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-fredoka text-2xl font-bold leading-snug text-[var(--text-charcoal)] text-balance transition-colors group-hover:text-[#F2380F]">
                     <Link href={`/poems/${poem.slug}/`}>{poem.title}</Link>
                   </h3>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
                     {poem.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between border-t border-[var(--border-stone)] pt-5">
-                  <span className="text-xs tracking-[0.12em] text-[var(--text-walnut)] uppercase">
+                <div className="mt-6 flex items-center justify-between border-t-2 border-dashed border-[var(--border-stone)] pt-4">
+                  <span className="text-xs font-semibold tracking-wider text-[var(--text-walnut)] uppercase">
                     {poem.readingTime}
                   </span>
                   <Link
                     href={`/poems/${poem.slug}/`}
-                    className="editorial-link text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase hover:text-[var(--accent-gold)]"
+                    className="inline-flex items-center gap-1.5 font-fredoka text-xs font-bold tracking-wider text-[#1747FF] uppercase hover:text-[#F2380F]"
                   >
                     <span>Read Poem</span>
                     <span aria-hidden="true">&rarr;</span>
@@ -232,37 +326,37 @@ export default function HomePage() {
             {selectedWritingsPlaceholders.map((item) => (
               <article
                 key={item.id}
-                className="group flex flex-col justify-between bg-[var(--bg-ivory)] p-8 transition-colors duration-200 hover:bg-[var(--bg-parchment)]/60 sm:p-10"
+                className="zine-card group flex flex-col justify-between p-6 sm:p-8"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Link
                       href={item.categoryHref}
-                      className="editorial-label text-[var(--accent-burgundy)] transition-colors hover:text-[var(--accent-gold)]"
+                      className="rounded-full bg-[#FFD1E8] px-3 py-0.5 font-fredoka text-[11px] font-bold tracking-wider text-[#1747FF] uppercase"
                     >
                       {item.category}
                     </Link>
-                    <span className="text-xs tracking-[0.12em] text-[var(--text-walnut)] uppercase">
+                    <span className="text-xs font-semibold tracking-wider text-[#D93814] uppercase">
                       {item.dateLabel}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-playfair text-2xl font-medium leading-snug text-[var(--text-charcoal)] text-balance transition-colors group-hover:text-[var(--accent-burgundy)]">
+                  <h3 className="mt-4 font-fredoka text-2xl font-bold leading-snug text-[var(--text-charcoal)] text-balance transition-colors group-hover:text-[#F2380F]">
                     <Link href={item.href}>{item.title}</Link>
                   </h3>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">
                     {item.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between border-t border-[var(--border-stone)] pt-5">
-                  <span className="text-xs tracking-[0.12em] text-[var(--text-walnut)] uppercase">
+                <div className="mt-6 flex items-center justify-between border-t-2 border-dashed border-[var(--border-stone)] pt-4">
+                  <span className="text-xs font-semibold tracking-wider text-[var(--text-walnut)] uppercase">
                     {item.readingTime}
                   </span>
                   <Link
                     href={item.href}
-                    className="editorial-link text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase hover:text-[var(--accent-gold)]"
+                    className="inline-flex items-center gap-1.5 font-fredoka text-xs font-bold tracking-wider text-[#1747FF] uppercase hover:text-[#F2380F]"
                   >
                     <span>Read More</span>
                     <span aria-hidden="true">&rarr;</span>
@@ -274,145 +368,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* D. Literary Collections */}
-      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-parchment)]/55 py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-          <div className="max-w-2xl">
-            <p className="editorial-label text-[var(--accent-slate)]">
-              The Catalogue
-            </p>
-            <h2 className="mt-3 font-cormorant text-4xl font-medium tracking-tight text-[var(--text-charcoal)] sm:text-5xl">
-              Literary Collections
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--text-walnut)] text-pretty">
-              Dedicated rooms of the archive — each devoted to a distinct form
-              of writing, reflection, and sustained reading.
-            </p>
-          </div>
-
-          <div className="mt-14 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
-            {literaryCollections.map((collection) => (
-              <div
-                key={collection.slug}
-                className="group grid items-baseline gap-4 py-8 transition-colors duration-200 hover:bg-[var(--bg-ivory)]/60 sm:px-4 md:grid-cols-12 md:gap-8"
-              >
-                <div className="flex items-baseline gap-4 md:col-span-4">
-                  <span className="font-cormorant text-xl italic text-[var(--accent-gold)]">
-                    {collection.romanNumeral}.
-                  </span>
-                  <div>
-                    <h3 className="font-cormorant text-3xl font-medium text-[var(--text-charcoal)] transition-colors group-hover:text-[var(--accent-burgundy)]">
-                      <Link href={collection.href}>{collection.title}</Link>
-                    </h3>
-                    <p className="mt-1 editorial-label text-[10px] text-[var(--text-walnut)]">
-                      {collection.accentLabel}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="text-sm leading-relaxed text-[var(--text-walnut)] text-pretty md:col-span-6">
-                  {collection.shortDescription}
-                </p>
-
-                <div className="md:col-span-2 md:text-right">
-                  <Link
-                    href={collection.href}
-                    className="editorial-link text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase hover:text-[var(--accent-gold)]"
-                  >
-                    <span>Enter</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* E. About Preview */}
-      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
-          <div className="lg:col-span-5">
-            <div className="border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-4">
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <Image
-                  src={siteConfig.images.aboutPreview}
-                  alt="Portrait of writer Avika Jugran"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <p className="editorial-label text-[var(--accent-burgundy)]">
-              About the Author
-            </p>
-            <h2 className="mt-3 font-cormorant text-4xl font-medium tracking-tight text-[var(--text-charcoal)] sm:text-5xl">
-              A Life Among Words
-            </h2>
-
-            <div className="my-6">
-              <SectionDivider />
-            </div>
-
-            <div className="max-w-prose space-y-5 text-base leading-relaxed text-[var(--text-walnut)] text-pretty">
-              <p>
-                Avika Jugran (also known as Avika) is an Indian writer, poet,
-                and quiet observer drawn to the enduring architecture of
-                language — how a single sentence can preserve a fleeting mood, a
-                forgotten room, or an entire moral world.
-              </p>
-              <p>
-                This website serves as her literary archive: a calm, permanent
-                home for novels in progress, poetry, short prose, critical
-                essays, and notes gathered from a life spent reading closely.
-              </p>
-            </div>
-
-            <div className="mt-8">
-              <Link
-                href="/about/"
-                className="editorial-link text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase hover:text-[var(--accent-gold)]"
-              >
-                <span>Read Full Profile</span>
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* F. Literary Quote Section */}
+      {/* E. Literary Quote Section */}
       <section
         aria-label="Literary Epigraph"
-        className="bg-[var(--accent-burgundy)] px-6 py-20 text-[var(--bg-ivory)] sm:px-8 lg:px-12 lg:py-24"
+        className="bg-[#FFCA08] px-6 py-16 text-[var(--text-charcoal)] sm:px-8 lg:px-12 lg:py-20"
       >
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="mx-auto mb-8 flex max-w-xs items-center justify-center gap-4">
-            <span
-              aria-hidden="true"
-              className="h-px flex-1 bg-[var(--accent-gold)]/55"
-            />
-            <span
-              aria-hidden="true"
-              className="editorial-label text-[10px] text-[var(--accent-gold)]"
-            >
-              Epigraph
-            </span>
-            <span
-              aria-hidden="true"
-              className="h-px flex-1 bg-[var(--accent-gold)]/55"
-            />
-          </div>
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="zine-pill text-xs uppercase tracking-widest">
+            Epigraph
+          </span>
 
-          <blockquote className="font-eb-garamond text-[clamp(1.5rem,2.8vw,2.25rem)] italic leading-relaxed text-[var(--bg-ivory)] text-balance">
+          <blockquote className="mt-6 font-eb-garamond text-[clamp(1.5rem,2.8vw,2.25rem)] italic leading-relaxed text-[var(--text-charcoal)] text-balance">
             {literaryQuotePlaceholder.quote}
           </blockquote>
 
-          <p className="mt-6 text-xs tracking-[0.18em] text-[var(--bg-parchment)]/85 uppercase">
+          <p className="mt-5 font-fredoka text-xs font-bold tracking-[0.18em] text-[#F2380F] uppercase">
             {literaryQuotePlaceholder.attribution}
           </p>
         </div>

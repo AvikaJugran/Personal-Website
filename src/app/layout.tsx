@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import {
+  Anton,
+  Caveat,
   Cormorant_Garamond,
   EB_Garamond,
+  Fredoka,
   Inter,
   Playfair_Display,
+  Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
@@ -39,6 +43,34 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const fredoka = Fredoka({
+  variable: "--font-fredoka",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -197,9 +229,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${playfair.variable} ${ebGaramond.variable} ${inter.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${playfair.variable} ${ebGaramond.variable} ${inter.variable} ${anton.variable} ${fredoka.variable} ${caveat.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[var(--bg-ivory)] text-[var(--text-charcoal)] selection:bg-[var(--accent-burgundy)] selection:text-[var(--bg-ivory)]">
+      <body className="zine-grid-bg flex min-h-full flex-col text-[var(--text-charcoal)] selection:bg-[var(--accent-burgundy)] selection:text-white">
         <JsonLd data={personAndWebsiteJsonLd} />
         <a href="#main-content" className="skip-link">
           Skip to main content

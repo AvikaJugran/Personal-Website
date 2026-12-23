@@ -7,6 +7,12 @@ import { authorFaqData } from "@/data/faq";
 import { literaryCollections } from "@/data/writings";
 import { SectionDivider } from "@/components/SectionDivider";
 import { JsonLd } from "@/components/JsonLd";
+import {
+  BlueMoonDoodle,
+  GreenFlowerDoodle,
+  PinkHeartDoodle,
+  YellowStarDoodle,
+} from "@/components/ZineDecorations";
 
 export const metadata: Metadata = {
   title: "About — Biography",
@@ -87,71 +93,70 @@ export default function AboutPage() {
       <JsonLd data={profileJsonLd} />
 
       {/* Page Header */}
-      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-16 sm:py-20 lg:py-24">
+      <section className="border-b-2 border-[var(--text-charcoal)] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-xs tracking-[0.14em] text-[var(--text-walnut)] uppercase">
+            <ol className="flex items-center gap-2 font-fredoka text-xs font-semibold tracking-wider text-[var(--text-walnut)] uppercase">
               <li>
                 <Link
                   href="/"
-                  className="transition-colors hover:text-[var(--accent-gold)]"
+                  className="transition-colors hover:text-[#F2380F]"
                 >
                   Home
                 </Link>
               </li>
 
-              <li
-                aria-hidden="true"
-                className="text-[var(--accent-gold)]"
-              >
+              <li aria-hidden="true" className="text-[#F2380F]">
                 /
               </li>
 
-              <li
-                aria-current="page"
-                className="text-[var(--accent-burgundy)]"
-              >
+              <li aria-current="page" className="text-[#1747FF]">
                 About
               </li>
             </ol>
           </nav>
 
-          <p className="editorial-label text-[var(--accent-burgundy)]">
+          <p className="zine-pill text-xs uppercase tracking-wider">
             Author Profile
           </p>
 
-          <h1 className="mt-4 font-cormorant text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.06] tracking-tight text-[var(--text-charcoal)] text-balance">
+          <h1 className="mt-5 font-fredoka text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.04] tracking-tight text-[#F2380F] text-balance">
             About {siteConfig.name}
           </h1>
 
-          <p className="mt-5 max-w-2xl font-eb-garamond text-xl italic leading-relaxed text-[var(--text-walnut)] text-pretty sm:text-2xl">
-            {siteConfig.name} — {siteConfig.tagline}
+          <p className="mt-4 max-w-2xl font-caveat text-2xl font-bold text-[#1747FF] sm:text-3xl">
+            {siteConfig.name} &mdash; {siteConfig.tagline}
           </p>
         </div>
       </section>
 
       {/* Main About Section */}
-      <section className="border-b border-[var(--border-stone)] bg-[var(--bg-ivory)] py-16 sm:py-20">
+      <section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
 
           {/* Left Column */}
           <div className="lg:col-span-5">
 
-            {/* Profile Image */}
-            <div className="border border-[var(--border-stone)] bg-[var(--bg-parchment)] p-4">
-              <div className="relative aspect-[4/5] overflow-hidden">
+            {/* Profile Image with Doodles */}
+            <div className="relative">
+              <BlueMoonDoodle className="pointer-events-none absolute -top-5 -left-4 z-10 h-10 w-10" />
+              <GreenFlowerDoodle className="pointer-events-none absolute -right-4 top-8 z-10 h-12 w-12" />
+              <YellowStarDoodle className="pointer-events-none absolute -bottom-4 -left-4 z-10 h-10 w-10" />
+              <PinkHeartDoodle className="pointer-events-none absolute -right-3 bottom-8 z-10 h-9 w-9 rotate-12" />
+
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-2 border-[var(--text-charcoal)] bg-white shadow-[7px_7px_0_var(--text-charcoal)]">
                 <Image
                   src="https://user-cdn.hackclub-assets.com/01a27a91-5505-7634-bbd4-43f50478a837/screen_shot_2026-12-15_at_10.07.30_pm.png"
                   alt="Avika Jugran"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
+                  className="object-cover grayscale contrast-125"
                 />
               </div>
             </div>
 
             {/* Correspondence */}
-            <div className="mt-8 border border-[var(--border-stone)] bg-[var(--bg-parchment)]/50 p-6">
+            <div className="zine-card mt-10 p-6">
               <h2 className="editorial-label text-[var(--accent-burgundy)]">
                 Correspondence &amp; Inquiries
               </h2>
@@ -176,7 +181,7 @@ export default function AboutPage() {
 
             {/* Introduction */}
             <div className="max-w-prose space-y-6 text-base leading-relaxed text-[var(--text-walnut)] text-pretty">
-              <h2 className="font-playfair text-2xl font-medium text-[var(--text-charcoal)] sm:text-3xl">
+              <h2 className="zine-pill text-lg">
                 Introduction
               </h2>
 
@@ -202,7 +207,7 @@ export default function AboutPage() {
               </div>
 
               {/* Biography */}
-              <h2 className="font-playfair text-2xl font-medium text-[var(--text-charcoal)] sm:text-3xl">
+              <h2 className="zine-pill text-lg">
                 Biographical Note
               </h2>
 
@@ -290,9 +295,9 @@ Writing is not merely an artistic pursuit; it is a way of preserving experiences
                 {authorFaqData.map((item) => (
                   <div
                     key={item.question}
-                    className="border border-[var(--border-stone)] bg-[var(--bg-parchment)]/35 p-5"
+                    className="zine-card p-5"
                   >
-                    <dt className="font-playfair text-lg font-medium text-[var(--text-charcoal)]">
+                    <dt className="font-fredoka text-lg font-bold text-[#F2380F]">
                       {item.question}
                     </dt>
                     <dd className="mt-2 text-sm leading-relaxed text-[var(--text-walnut)] text-pretty">

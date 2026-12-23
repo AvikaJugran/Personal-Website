@@ -29,19 +29,19 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-stone)] bg-[var(--bg-ivory)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 sm:px-8 lg:px-12">
+    <header className="sticky top-0 z-40 border-b-2 border-[var(--text-charcoal)] bg-[#FDF9F2]/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-8 lg:px-12">
         <Link
           href="/"
-          className="font-cormorant text-xl font-medium tracking-[0.22em] text-[var(--text-charcoal)] uppercase transition-colors duration-200 hover:text-[var(--accent-gold)] sm:text-2xl"
+          className="inline-flex items-center gap-2 font-caveat text-3xl font-bold tracking-tight text-[var(--accent-burgundy)] transition-transform duration-200 hover:-rotate-1 sm:text-4xl"
         >
-          {siteConfig.wordmark}
+          <span>{siteConfig.name}</span>
         </Link>
 
         <nav aria-label="Primary" className="flex items-center">
           <button
             type="button"
-            className="inline-flex min-h-11 items-center gap-2 border border-[var(--border-stone)] px-3.5 py-2 text-xs font-medium tracking-[0.16em] text-[var(--text-charcoal)] uppercase transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] lg:hidden"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--text-charcoal)] bg-[var(--accent-gold)] px-4 py-1.5 font-fredoka text-xs font-semibold tracking-wider text-[var(--text-charcoal)] uppercase shadow-[2px_2px_0_var(--text-charcoal)] transition-transform active:translate-y-0.5 lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-primary-nav"
             onClick={() =>
@@ -60,20 +60,20 @@ export function SiteHeader() {
               {mobileOpen ? (
                 <path
                   d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
-                  strokeWidth="1.25"
-                  strokeLinecap="square"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
                 />
               ) : (
                 <path
                   d="M2 4.5H14M2 8H14M2 11.5H14"
-                  strokeWidth="1.25"
-                  strokeLinecap="square"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
                 />
               )}
             </svg>
           </button>
 
-          <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
+          <ul className="hidden items-center gap-3 lg:flex xl:gap-4">
             {siteConfig.navItems.map((item) => {
               const isActive = currentPath === normalizePath(item.href);
               return (
@@ -81,19 +81,13 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative py-2 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors duration-200 ${
+                    className={`inline-flex items-center rounded-full px-4 py-1.5 font-fredoka text-xs font-semibold tracking-wider uppercase transition-all duration-150 ${
                       isActive
-                        ? "text-[var(--accent-burgundy)]"
-                        : "text-[var(--text-walnut)] hover:text-[var(--accent-gold)]"
+                        ? "border-2 border-[var(--text-charcoal)] bg-[var(--accent-burgundy)] text-white shadow-[2px_2px_0_var(--text-charcoal)]"
+                        : "border-2 border-transparent text-[var(--text-charcoal)] hover:border-[var(--text-charcoal)] hover:bg-[var(--accent-gold)]"
                     }`}
                   >
                     {item.label}
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-x-0 -bottom-0.5 h-px bg-[var(--accent-gold)]"
-                      />
-                    )}
                   </Link>
                 </li>
               );
@@ -105,9 +99,9 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-primary-nav"
-          className="border-t border-[var(--border-stone)] bg-[var(--bg-parchment)]/95 lg:hidden"
+          className="border-t-2 border-[var(--text-charcoal)] bg-[#FDF9F2] lg:hidden"
         >
-          <ul className="mx-auto flex max-w-7xl flex-col divide-y divide-[var(--border-stone)] px-6 py-2 sm:px-8">
+          <ul className="mx-auto flex max-w-6xl flex-col divide-y divide-[var(--border-stone)] px-6 py-2 sm:px-8">
             {siteConfig.navItems.map((item) => {
               const isActive = currentPath === normalizePath(item.href);
               return (
@@ -116,16 +110,16 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     onClick={() => setOpenPath(null)}
-                    className={`flex min-h-12 items-center justify-between py-3 text-xs font-medium tracking-[0.18em] uppercase transition-colors ${
+                    className={`flex min-h-12 items-center justify-between py-3 font-fredoka text-sm font-semibold tracking-wider uppercase transition-colors ${
                       isActive
                         ? "text-[var(--accent-burgundy)]"
-                        : "text-[var(--text-charcoal)] hover:text-[var(--accent-gold)]"
+                        : "text-[var(--text-charcoal)] hover:text-[var(--accent-burgundy)]"
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="font-cormorant text-xs italic tracking-normal text-[var(--accent-gold)]">
-                        Current
+                      <span className="rounded-full bg-[var(--accent-gold)] px-2.5 py-0.5 text-[10px] text-[var(--text-charcoal)]">
+                        Here
                       </span>
                     )}
                   </Link>

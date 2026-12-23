@@ -5,27 +5,27 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-[var(--accent-gold)]/35 bg-[var(--surface-dark)] text-[var(--text-on-dark)]">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-12 lg:py-20">
+    <footer className="mt-auto border-t-2 border-[var(--text-charcoal)] bg-[#1747FF] text-white">
+      <div className="mx-auto max-w-6xl px-6 py-14 sm:px-8 lg:px-12 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="font-cormorant text-2xl font-medium tracking-[0.22em] text-[var(--text-on-dark)] uppercase transition-colors hover:text-[var(--accent-gold)]"
+              className="font-caveat text-4xl font-bold text-[#FFD1E8] transition-colors hover:text-[#FFCA08]"
             >
-              {siteConfig.wordmark}
+              {siteConfig.name}
             </Link>
-            <p className="mt-3 font-eb-garamond text-lg italic text-[var(--text-on-dark-muted)]">
+            <p className="mt-2 font-fredoka text-base font-medium text-[#FFCA08]">
               {siteConfig.tagline}
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--text-on-dark-muted)]/90">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/90">
               {siteConfig.subtitle}
             </p>
           </div>
 
           <div className="lg:col-span-4">
-            <h2 className="editorial-label text-[var(--accent-gold)]">
-              Archive &amp; Navigation
+            <h2 className="inline-block rounded-full bg-[#FFCA08] px-4 py-1 font-fredoka text-xs font-bold tracking-wider text-[#221A17] uppercase">
+              Pages
             </h2>
             <nav aria-label="Footer navigation" className="mt-5">
               <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
@@ -33,7 +33,7 @@ export function SiteFooter() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-[var(--text-on-dark-muted)] transition-colors hover:text-[var(--accent-gold)]"
+                      className="font-fredoka text-sm font-medium text-white/95 transition-colors hover:text-[#FFCA08]"
                     >
                       {item.label}
                     </Link>
@@ -44,20 +44,20 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="editorial-label text-[var(--accent-gold)]">
+            <h2 className="inline-block rounded-full bg-[#F2380F] px-4 py-1 font-fredoka text-xs font-bold tracking-wider text-white uppercase">
               Correspondence
             </h2>
-            <div className="mt-5 space-y-3 text-sm text-[var(--text-on-dark-muted)]">
+            <div className="mt-5 space-y-3 text-sm text-white/90">
               <p>
                 <a
                   href={`mailto:${siteConfig.author.email}`}
-                  className="underline decoration-[var(--accent-gold)]/50 underline-offset-4 transition-colors hover:text-[var(--accent-gold)]"
+                  className="underline decoration-[#FFCA08] underline-offset-4 transition-colors hover:text-[#FFCA08]"
                 >
                   {siteConfig.author.email}
                 </a>
               </p>
               <div className="pt-3">
-                <p className="editorial-label text-[10px] text-[var(--accent-gold)]/85">
+                <p className="font-fredoka text-xs font-semibold tracking-wider text-[#FFD1E8] uppercase">
                   Literary Profiles
                 </p>
                 <ul className="mt-2.5 space-y-2">
@@ -67,9 +67,9 @@ export function SiteFooter() {
                         href={social.href}
                         target="_blank"
                         rel="me noopener noreferrer"
-                        className="text-xs tracking-wide text-[var(--text-on-dark-muted)] transition-colors hover:text-[var(--accent-gold)]"
+                        className="text-xs tracking-wide text-white/90 transition-colors hover:text-[#FFCA08]"
                       >
-                        {social.label}
+                        {social.label} &rarr;
                       </a>
                     </li>
                   ))}
@@ -81,14 +81,14 @@ export function SiteFooter() {
 
         <div
           aria-hidden="true"
-          className="my-12 h-px w-full bg-gradient-to-r from-[var(--accent-gold)]/50 via-[var(--accent-gold)]/20 to-transparent"
+          className="my-10 h-px w-full bg-white/25"
         />
 
-        <div className="flex flex-col gap-4 text-xs tracking-wider text-[var(--text-on-dark-muted)]/80 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 text-xs tracking-wider text-white/85 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="font-eb-garamond text-sm italic text-[var(--text-on-dark-muted)]">
+          <p className="font-caveat text-lg font-semibold text-[#FFD1E8]">
             Literary Archive &amp; Collected Writings
           </p>
         </div>
