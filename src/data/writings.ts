@@ -427,4 +427,115 @@ export const poemsData: PoemEntry[] = [
     mediumUrl: "https://avikajugran.medium.com/you-said-im-not-nerdy-enough-to-understand-ea56a925c3b2",
     substackUrl: "https://avikajugran.substack.com/p/you-said-im-not-nerdy-enough-to-understand",
   },
+
+  {
+    slug: "i-want-to-live",
+    plateNumber: "VIII",
+    title: "I Want To Live",
+    subtitle: "Poetry",
+    excerpt:
+      "I want to live, I don't want to… Life will get better. One day, I will live my best life.",
+    stanzas: [
+      [
+        "I want to live, I don't want to…",
+        "I will get better.",
+        "It's just life.",
+        "Ups and downs will come and go.",
+        "I will get better.",
+        "One day, I will live my best life.",
+      ],
+      [
+        "But then I saw myself",
+        "At 2am, alone in the park",
+        "Holding a broken piece of my glasses,",
+        "crying endlessely.",
+        "Repeating the same words over and over",
+        "\"I want to live\"",
+      ],
+      [
+        "Life will get better.",
+        "Then I saw my wrist, blood running down and",
+        "I smiled as my eyes slowly closed.",
+      ],
+      [
+        "When I opened them again, I was somewhere else.",
+        "God stood before me. I began to shout,",
+        "\"What did I do to deserve a life like this?",
+        "Why did you let me suffer so much?\"",
+      ],
+      [
+        "I gave everything I could to make others happy, but I always felt like there was nothing left for me.",
+        "Every time I found a little happiness, it slipped away.",
+      ],
+      [
+        "Tears streamed down my face when I finally fell silent and looked at God. He answered,",
+        "\"I did everything I could to guide you. Even the hardships had meaning, though you could not always see it.",
+        "There were moments of hope, moments of love, and reasons to keep going, but your pain made them difficult to notice.\"",
+      ],
+      [
+        "Your story was not over.",
+        "Holding those words, I fell to my knees and cried until everything faded once more.",
+        "Then I woke up.",
+      ],
+    ],
+    dateLabel: "Undated",
+    inLanguage: "en",
+    readingTime: "Est. 2 min read",
+    featured: false,
+    coverImage:
+      "https://cdn.hackclub.com/01a2a8b8-bbee-71bf-b66b-c602d90d0008/iwanttolive.jpg",
+    coverAlt: "Cover image for I Want To Live by Avika Jugran",
+  },
+
+  {
+    slug: "how-to-tell-what-i-feel",
+    plateNumber: "IX",
+    title: "How To Tell What I Feel",
+    subtitle: "Poetry",
+    excerpt:
+      "How to tell him what I feel after being ignored for hours, which feels like open messages read by time but not by you.",
+    stanzas: [
+      [
+        "How to tell him what I feel.",
+        "How to tell him what I feel",
+        "After being ignored for hours",
+        "Which feels like open messages",
+        "Read by time but not by you.",
+      ],
+      [
+        "How to tell him what I feel",
+        "I am not angry.",
+        "Just quietly aching.",
+      ],
+      [
+        "How to tell him what I feel",
+        "I care more than you know",
+        "And sometimes I don't know how to say it",
+        "And sometime that care",
+        "Feels lonely, feels alone.",
+      ],
+      [
+        "How to tell him what I feel",
+        "When you question my love",
+        "And ask",
+        "\"Do you still love me?\"",
+        "Yes, I do.",
+        "I love you enough to stay,",
+        "But not enough to feel invisible.",
+      ],
+      [
+        "I don't need questions",
+        "To prove my love",
+        "I just need presence my love. ♥",
+      ],
+      ["~AJ"],
+    ],
+    dateLabel: "Undated",
+    inLanguage: "en",
+    readingTime: "Est. 1 min read",
+    featured: false,
+    coverImage:
+      "https://cdn.hackclub.com/01a2a8b8-bd80-718d-8bb6-dd9af9ba4118/whatifeel.jpg",
+    coverAlt: "Cover image for How To Tell What I Feel by Avika Jugran",
+  },
 ];
