@@ -485,6 +485,8 @@ export const poemsData: PoemEntry[] = [
     coverImage:
       "https://cdn.hackclub.com/01a2a8b8-bbee-71bf-b66b-c602d90d0008/iwanttolive.jpg",
     coverAlt: "Cover image for I Want To Live by Avika Jugran",
+    mediumUrl: "https://avikajugran.medium.com/i-want-to-live-bd62d069e9c3",
+    substackUrl: "https://avikajugran.substack.com/p/i-want-to-live",
   },
 
   {
@@ -537,5 +539,9 @@ export const poemsData: PoemEntry[] = [
     coverImage:
       "https://cdn.hackclub.com/01a2a8b8-bd80-718d-8bb6-dd9af9ba4118/whatifeel.jpg",
     coverAlt: "Cover image for How To Tell What I Feel by Avika Jugran",
+    mediumUrl:
+      "https://avikajugran.medium.com/how-to-tell-him-what-i-feel-2bacf0ba0f56",
+    substackUrl:
+      "https://avikajugran.substack.com/p/how-to-tell-him-what-i-feel",
   },
 ];
