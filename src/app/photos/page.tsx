@@ -21,32 +21,32 @@ const photos = [
     title: "Literary archive portrait",
   },
   {
-    src: "https://cdn.hackclub.com/01a298cc-336b-79f6-a537-7b13b392cba4/919289657445_s_whatsapp_net-a5ab45b0d24bdea173d4cb2ef6245c75.jpg",
+    src: "/images/author/919289657445_s_whatsapp_net-A5AB45B0D24BDEA173D4CB2EF6245C75.jpg",
     alt: "Avika Jugran — young Indian poet and writer portrait",
     title: "Avika Jugran — Poet & Writer Portrait 1",
   },
   {
-    src: "https://cdn.hackclub.com/01a298cc-3503-7e56-9640-5ca9f38460de/919289657445_s_whatsapp_net-a5d0de92cecceeeb45df7e88d17953c3.jpg",
+    src: "/images/author/919289657445_s_whatsapp_net-A5D0DE92CECCEEEB45DF7E88D17953C3.jpg",
     alt: "Avika Jugran — novelist and literary observer portrait",
     title: "Avika Jugran — Author Portrait 2",
   },
   {
-    src: "https://cdn.hackclub.com/01a298cc-36a3-73ca-89b7-869923e8d210/919289657445_s_whatsapp_net-a50d917396555e7249c1489cc994ebd1.jpg",
+    src: "/images/author/919289657445_s_whatsapp_net-A50D917396555E7249C1489CC994EBD1.jpg",
     alt: "Avika Jugran — Indian writer and poet official photograph",
     title: "Avika Jugran — Literary Archive Portrait 3",
   },
   {
-    src: "https://cdn.hackclub.com/01a298cc-383c-76a4-aa57-fee7e1594c58/919289657445_s_whatsapp_net-a5614ade0df6a9e3f12439696da867a6.jpg",
+    src: "/images/author/919289657445_s_whatsapp_net-A5614ADE0DF6A9E3F12439696DA867A6.jpg",
     alt: "Avika Jugran — poet, writer, and novelist visual archive",
     title: "Avika Jugran — Author Photograph 4",
   },
   {
-    src: "https://cdn.hackclub.com/01a298cc-39bd-7bd7-90d7-84ef75451b03/919289657445_s_whatsapp_net-a5978b1449cb25a4ca4f4ca42f9ed746.jpg",
+    src: "/images/author/919289657445_s_whatsapp_net-A5978B1449CB25A4CA4F4CA42F9ED746.jpg",
     alt: "Avika Jugran — young writer and poetry author photograph",
     title: "Avika Jugran — Author Photograph 5",
   },
   {
-    src: "https://cdn.hackclub.com/01a298cc-3bbc-7534-a125-4be6eacee819/919289657445_s_whatsapp_net-a5169670e28637ea21803958884ea6ef.jpg",
+    src: "/images/author/919289657445_s_whatsapp_net-A5169670E28637EA21803958884EA6EF.jpg",
     alt: "Avika Jugran — literary archive portrait and visual study",
     title: "Avika Jugran — Author Photograph 6",
   },

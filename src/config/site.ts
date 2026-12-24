@@ -32,6 +32,7 @@ export const siteConfig = {
     { label: "About", href: "/about/" },
     { label: "Poems", href: "/poems/" },
     { label: "Novels", href: "/novels/" },
+    { label: "Photos", href: "/photos/" },
   ] satisfies NavItem[],
   socialPlaceholders: [
     { label: "Substack", href: "https://avikajugran.substack.com/" },

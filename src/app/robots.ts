@@ -37,7 +37,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/_next/", "/api/"],
       },
     ],
-    sitemap: `${getCanonicalUrl("/")}sitemap.xml`,
+    sitemap: [
+      `${getCanonicalUrl("/")}sitemap.xml`,
+      `${getCanonicalUrl("/")}sitemap.txt`,
+    ],
     host: siteConfig.url.replace(/\/+$/, ""),
   };
 }
