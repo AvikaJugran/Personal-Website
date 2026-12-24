@@ -3,6 +3,16 @@ export interface NavItem {
   href: string;
 }
 
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://avikajugran.dino.icu";
+
+export const SITE_ORIGIN = rawSiteUrl.replace(/\/+$/, "");
+
+export const SCHEMA_IDS = {
+  person: `${SITE_ORIGIN}/#person`,
+  website: `${SITE_ORIGIN}/#website`,
+} as const;
+
 export const siteConfig = {
   name: "Avika Jugran",
   wordmark: "AVIKA JUGRAN",
@@ -11,12 +21,13 @@ export const siteConfig = {
     "Young, passionate Indian poet, writer, and novelist exploring literature, world cultures, and the quiet depths of human experience.",
   description:
     "The official literary archive of Avika Jugran — a young, passionate Indian poet, writer, and novelist. Explore her original poetry, forthcoming novel You Are the Reason, essays, and literary journey toward British universities and diverse world cultures.",
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://avikajugran.dino.icu",
+  url: SITE_ORIGIN,
   author: {
     name: "Avika Jugran",
+    givenName: "Avika",
+    familyName: "Jugran",
     alternateName: "Avika Jugran",
+    identifier: "avikajugran",
     role: "Poet, Writer & Novelist",
     email: "avikawrites17@gmail.com",
   },
@@ -39,11 +50,20 @@ export const siteConfig = {
     { label: "Instagram", href: "https://www.instagram.com/avikawritess/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/avikajugran/" },
   ],
+  additionalSameAs: [
+    "https://medium.com/@avikawrites17",
+  ],
 } as const;
 
+export const officialSameAsUrls: string[] = Array.from(
+  new Set([
+    ...siteConfig.socialPlaceholders.map((profile) => profile.href),
+    ...siteConfig.additionalSameAs,
+  ]),
+);
+
 export function getCanonicalUrl(path: string): string {
-  const base = siteConfig.url.replace(/\/+$/, "");
   const normalizedPath =
     path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}/`;
-  return `${base}${normalizedPath}`;
+  return `${SITE_ORIGIN}${normalizedPath}`;
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { SCHEMA_IDS, getCanonicalUrl, siteConfig } from "@/config/site";
 import {
   getFeaturedPoems,
   getPoemCoverAlt,
@@ -19,7 +19,9 @@ import {
 } from "@/components/ZineDecorations";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — Poet. Writer. Novelist.`,
+  title: {
+    absolute: `${siteConfig.name} — Poet, Writer & Novelist | Official Literary Archive`,
+  },
   description: siteConfig.description,
   alternates: {
     canonical: getCanonicalUrl("/"),
@@ -28,7 +30,10 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${siteConfig.name} — Poet. Writer. Novelist.`,
+    type: "website",
+    locale: "en_GB",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — Poet, Writer & Novelist`,
     description: siteConfig.description,
     url: getCanonicalUrl("/"),
     images: [
@@ -42,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Poet. Writer. Novelist.`,
+    title: `${siteConfig.name} — Poet, Writer & Novelist`,
     description: siteConfig.description,
     images: [siteConfig.images.hero],
   },
@@ -55,19 +60,25 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "@id": `${siteConfig.url}/#webpage`,
+        "@type": "ProfilePage",
+        "@id": `${getCanonicalUrl("/")}#profilepage`,
         url: getCanonicalUrl("/"),
-        name: `${siteConfig.name} — Poet. Writer. Novelist.`,
+        name: `${siteConfig.name} — Poet, Writer & Novelist`,
         description: siteConfig.description,
+        dateCreated: "2026-12-14T00:00:00+05:30",
+        dateModified: new Date().toISOString(),
         isPartOf: {
-          "@id": `${siteConfig.url}/#website`,
+          "@id": SCHEMA_IDS.website,
         },
         about: {
-          "@id": `${siteConfig.url}/#person`,
+          "@id": SCHEMA_IDS.person,
         },
         mainEntity: {
-          "@id": `${siteConfig.url}/#person`,
+          "@id": SCHEMA_IDS.person,
+        },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: siteConfig.images.hero,
         },
         inLanguage: "en",
       },

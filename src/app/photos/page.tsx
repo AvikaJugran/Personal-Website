@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { SCHEMA_IDS, getCanonicalUrl, siteConfig } from "@/config/site";
 import { getPoemCoverAlt, poemsData } from "@/data/writings";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -78,6 +78,8 @@ export const metadata: Metadata = {
       "Portraits, poetry artwork, and images from the official Avika Jugran literary archive.",
     url: getCanonicalUrl("/photos/"),
     type: "website",
+    locale: "en_GB",
+    siteName: siteConfig.name,
     images: photos.slice(0, 3).map((photo) => ({ url: photo.src, alt: photo.alt })),
   },
   twitter: {
@@ -105,15 +107,15 @@ export default function PhotosPage() {
         name: `Photos & Image Archive of ${siteConfig.name}`,
         description: metadata.description,
         url: getCanonicalUrl("/photos/"),
-        author: { "@id": `${siteConfig.url}/#person` },
-        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        author: { "@id": SCHEMA_IDS.person },
+        isPartOf: { "@id": SCHEMA_IDS.website },
         image: photos.map((photo) => ({
           "@type": "ImageObject",
           contentUrl: photo.src,
           url: photo.src,
           name: photo.title,
           caption: photo.alt,
-          creator: { "@id": `${siteConfig.url}/#person` },
+          creator: { "@id": SCHEMA_IDS.person },
           ...imageRights,
         })),
       },

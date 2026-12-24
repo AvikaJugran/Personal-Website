@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { SCHEMA_IDS, getCanonicalUrl, siteConfig } from "@/config/site";
 import { getPoemCoverAlt, poemsData } from "@/data/writings";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionDivider } from "@/components/SectionDivider";
@@ -47,9 +47,12 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "article",
+      locale: "en_GB",
+      siteName: siteConfig.name,
       title: `${poem.title} | ${siteConfig.name}`,
       description: `${poem.excerpt} — Original poetry by ${siteConfig.name}.`,
       url: canonical,
+      ...(poem.isoDate ? { publishedTime: poem.isoDate } : {}),
       authors: [siteConfig.author.name],
       images: [
         {
@@ -114,16 +117,17 @@ export default async function PoemDetailPage({ params }: PoemPageProps) {
         image: ogImage,
         wordCount,
         url: canonical,
+        mainEntityOfPage: canonical,
         ...(poem.isoDate ? { datePublished: poem.isoDate } : {}),
         ...(externalUrls.length > 0 ? { sameAs: externalUrls } : {}),
         author: {
-          "@id": `${siteConfig.url}/#person`,
+          "@id": SCHEMA_IDS.person,
         },
         publisher: {
-          "@id": `${siteConfig.url}/#person`,
+          "@id": SCHEMA_IDS.person,
         },
         isPartOf: {
-          "@id": `${siteConfig.url}/#website`,
+          "@id": SCHEMA_IDS.website,
         },
         inLanguage: poem.inLanguage || "en",
       },

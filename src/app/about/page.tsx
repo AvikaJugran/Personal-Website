@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { SCHEMA_IDS, getCanonicalUrl, siteConfig } from "@/config/site";
 import { authorFaqData } from "@/data/faq";
 import { literaryCollections } from "@/data/writings";
 import { SectionDivider } from "@/components/SectionDivider";
@@ -33,6 +33,11 @@ export const metadata: Metadata = {
     description: `Avika Jugran biography — young, passionate Indian poet, writer, and novelist aspiring to study literature at British universities and explore diverse cultures worldwide.`,
     url: getCanonicalUrl("/about/"),
     type: "profile",
+    locale: "en_GB",
+    siteName: siteConfig.name,
+    firstName: siteConfig.author.givenName,
+    lastName: siteConfig.author.familyName,
+    username: siteConfig.author.identifier,
     images: [
       {
         url: siteConfig.images.portrait,
@@ -56,17 +61,33 @@ export default function AboutPage() {
     "@graph": [
       {
         "@type": "ProfilePage",
+        "@id": `${getCanonicalUrl("/about/")}#profilepage`,
         url: getCanonicalUrl("/about/"),
-        name: `About ${siteConfig.name}`,
+        name: `About ${siteConfig.name} — Poet, Writer & Novelist`,
+        description: `Avika Jugran biography — young, passionate Indian poet, writer, and novelist aspiring to pursue higher education in British universities and explore diverse world cultures.`,
+        dateCreated: "2026-12-14T00:00:00+05:30",
+        dateModified: new Date().toISOString(),
         mainEntity: {
-          "@id": `${siteConfig.url}/#person`,
+          "@id": SCHEMA_IDS.person,
+        },
+        about: {
+          "@id": SCHEMA_IDS.person,
+        },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: siteConfig.images.portrait,
         },
         isPartOf: {
-          "@id": `${siteConfig.url}/#website`,
+          "@id": SCHEMA_IDS.website,
         },
+        breadcrumb: {
+          "@id": `${getCanonicalUrl("/about/")}#breadcrumb`,
+        },
+        inLanguage: "en",
       },
       {
         "@type": "BreadcrumbList",
+        "@id": `${getCanonicalUrl("/about/")}#breadcrumb`,
         itemListElement: [
           {
             "@type": "ListItem",

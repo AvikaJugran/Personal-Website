@@ -10,7 +10,12 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
-import { getCanonicalUrl, siteConfig } from "@/config/site";
+import {
+  SCHEMA_IDS,
+  getCanonicalUrl,
+  officialSameAsUrls,
+  siteConfig,
+} from "@/config/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
@@ -162,8 +167,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@graph": [
       {
         "@type": "Person",
-        "@id": `${siteConfig.url}/#person`,
+        "@id": SCHEMA_IDS.person,
         name: siteConfig.author.name,
+        givenName: siteConfig.author.givenName,
+        familyName: siteConfig.author.familyName,
+        identifier: siteConfig.author.identifier,
         alternateName: [
           "Avika",
           "Avika Jugran Poet",
@@ -176,7 +184,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           "blehhavuu",
         ],
         url: getCanonicalUrl("/"),
-        image: siteConfig.images.portrait,
+        image: [
+          siteConfig.images.portrait,
+          siteConfig.images.hero,
+          siteConfig.images.aboutPreview,
+        ],
         email: `mailto:${siteConfig.author.email}`,
         description: siteConfig.subtitle,
         disambiguatingDescription:
@@ -212,13 +224,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           "@type": "Country",
           name: "India",
         },
-        sameAs: [
-          ...siteConfig.socialPlaceholders.map((s) => s.href),
-          "https://medium.com/@avikawrites17",
-        ],
-        mainEntityOfPage: getCanonicalUrl("/"),
+        sameAs: officialSameAsUrls,
+        mainEntityOfPage: [getCanonicalUrl("/"), getCanonicalUrl("/about/")],
         subjectOf: {
-          "@id": `${siteConfig.url}/#website`,
+          "@id": SCHEMA_IDS.website,
         },
         knowsLanguage: ["English", "Hindi"],
         knowsAbout: [
@@ -238,7 +247,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       },
       {
         "@type": "WebSite",
-        "@id": `${siteConfig.url}/#website`,
+        "@id": SCHEMA_IDS.website,
         url: getCanonicalUrl("/"),
         name: siteConfig.name,
         alternateName: [
@@ -248,8 +257,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           "Avika",
         ],
         description: siteConfig.description,
+        author: {
+          "@id": SCHEMA_IDS.person,
+        },
         publisher: {
-          "@id": `${siteConfig.url}/#person`,
+          "@id": SCHEMA_IDS.person,
         },
         inLanguage: "en",
       },

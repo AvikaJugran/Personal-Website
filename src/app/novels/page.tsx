@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { SCHEMA_IDS, getCanonicalUrl, siteConfig } from "@/config/site";
 import { literaryCollections } from "@/data/writings";
 import { CollectionPageTemplate } from "@/components/CollectionPageTemplate";
 import { JsonLd } from "@/components/JsonLd";
@@ -20,6 +20,9 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl(collection.href),
   },
   openGraph: {
+    type: "website",
+    locale: "en_GB",
+    siteName: siteConfig.name,
     title: `${collection.title} | ${siteConfig.name}`,
     description: `${collection.longDescription} Published on ${siteConfig.name}'s official literary archive.`,
     url: getCanonicalUrl(collection.href),
@@ -46,10 +49,10 @@ export default function NovelsPage() {
     "@type": "Book",
     name: "You Are the Reason",
     author: {
-      "@id": `${siteConfig.url}/#person`,
+      "@id": SCHEMA_IDS.person,
     },
     publisher: {
-      "@id": `${siteConfig.url}/#person`,
+      "@id": SCHEMA_IDS.person,
     },
     url: getCanonicalUrl("/novels/"),
     description:

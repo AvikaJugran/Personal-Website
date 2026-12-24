@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { SCHEMA_IDS, getCanonicalUrl, siteConfig } from "@/config/site";
 import {
   literaryCollections,
   type LiteraryCollection,
@@ -27,10 +27,10 @@ export function CollectionPageTemplate({
         description: collection.longDescription,
         url: getCanonicalUrl(collection.href),
         isPartOf: {
-          "@id": `${siteConfig.url}/#website`,
+          "@id": SCHEMA_IDS.website,
         },
         author: {
-          "@id": `${siteConfig.url}/#person`,
+          "@id": SCHEMA_IDS.person,
         },
       },
       {

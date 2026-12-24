@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getCanonicalUrl, siteConfig } from "@/config/site";
+import { SCHEMA_IDS, getCanonicalUrl, siteConfig } from "@/config/site";
 import { literaryCollections, poemsData } from "@/data/writings";
 import { JsonLd } from "@/components/JsonLd";
 import { PoemsArchiveClient } from "@/components/PoemsArchiveClient";
@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     canonical: getCanonicalUrl(collection.href),
   },
   openGraph: {
+    type: "website",
+    locale: "en_GB",
+    siteName: siteConfig.name,
     title: `Poems & Poetry | ${siteConfig.name}`,
     description: `${collection.longDescription} Published on ${siteConfig.name}'s official literary archive.`,
     url: getCanonicalUrl(collection.href),
@@ -51,10 +54,10 @@ export default function PoemsPage() {
         description: collection.longDescription,
         url: getCanonicalUrl(collection.href),
         isPartOf: {
-          "@id": `${siteConfig.url}/#website`,
+          "@id": SCHEMA_IDS.website,
         },
         author: {
-          "@id": `${siteConfig.url}/#person`,
+          "@id": SCHEMA_IDS.person,
         },
         mainEntity: {
           "@type": "ItemList",
