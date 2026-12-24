@@ -20,7 +20,7 @@ export const siteConfig = {
   subtitle:
     "Young, passionate Indian poet, writer, and novelist exploring literature, world cultures, and the quiet depths of human experience.",
   description:
-    "The official literary archive of Avika Jugran — a young, passionate Indian poet, writer, and novelist. Explore her original poetry, forthcoming novel You Are the Reason, essays, and literary journey toward British universities and diverse world cultures.",
+    "Avika Jugran is an Indian poet, writer, and novelist exploring the intersections of literature, poetry, philosophy, and human experience. Her interests include narrative prose, storytelling, and cross-cultural perspectives. She aspires to pursue higher education in literature at a distinguished British university while exploring literary traditions and cultures from around the world.",
   url: SITE_ORIGIN,
   author: {
     name: "Avika Jugran",
