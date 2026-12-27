@@ -43,6 +43,7 @@ export const selectedWritingsPlaceholders: WritingPlaceholder[] = [
     href: "/novels/",
     isPlaceholder: true,
   },
+
 ];
 
 export const literaryCollections: LiteraryCollection[] = [
@@ -543,5 +544,37 @@ export const poemsData: PoemEntry[] = [
       "https://avikajugran.medium.com/how-to-tell-him-what-i-feel-2bacf0ba0f56",
     substackUrl:
       "https://avikajugran.substack.com/p/how-to-tell-him-what-i-feel",
+  },
+
+  {
+    slug: "if-i-break-will-you-still-stay",
+    plateNumber: "X",
+    title: "If I Break, Will You Still Stay?",
+    subtitle: "Poetry",
+    excerpt:
+      "When the rain hides my tears, will you still hold me close, or drift away like my past slipping further from me?",
+    stanzas: [["If I break, will you still stay?", "When the rain hides my tears,", "When my voice tumbles in silence", "Will you still hold me close,", "Like you did before", "Or drift away,", "Like my past slipping further from me?"], ["Will you still cup my face in your palms,", "And whisper that your love remains?", "Or will you return,", "Like a nightmare", "To tell me you don't love me anymore?"]],
+    dateLabel: "Undated",
+    inLanguage: "en",
+    readingTime: "Est. 1 min read",
+    featured: false,
+    coverImage: "https://user-cdn.hackclub-assets.com/01a2b792-c274-7a06-992d-e8e637cc66a0/ifibreak.jpeg",
+    coverAlt: "Cover image for If I Break, Will You Still Stay? by Avika Jugran",
+  },
+
+  {
+    slug: "i-saw-him-again",
+    plateNumber: "XI",
+    title: "I Saw Him Again",
+    subtitle: "Poetry",
+    excerpt:
+      "I saw him again in my dreams, like a nightmare I couldn't escape. Why does love linger in dreams when it left in reality?",
+    stanzas: [["I saw him again in my dreams,", "Like a nightmare I couldn't escape.", "It felt so real.", "But why did he tell me", "He still loves me?", "He said he'd never leave", "Yet all I remember", "Is the echo of his absence."], ["If he was meant to go", "Why does he return", "Only in the quiet hours", "Holding my face", "Like I still belong to him", "Wiping tears", "He no longer sees,", "Saying things", "He never wanted to keep?"], ["Why does love linger", "In dreams", "When it left in reality", "Why?"]],
+    dateLabel: "Undated",
+    inLanguage: "en",
+    readingTime: "Est. 1 min read",
+    featured: false,
+    coverImage: "https://user-cdn.hackclub-assets.com/01a2b792-c089-7d62-9d72-b9423f2614d9/isawhimagain.jpeg",
+    coverAlt: "Cover image for I Saw Him Again by Avika Jugran",
   },
 ];
