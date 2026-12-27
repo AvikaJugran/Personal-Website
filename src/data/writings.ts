@@ -560,6 +560,8 @@ export const poemsData: PoemEntry[] = [
     featured: false,
     coverImage: "https://user-cdn.hackclub-assets.com/01a2b792-c274-7a06-992d-e8e637cc66a0/ifibreak.jpeg",
     coverAlt: "Cover image for If I Break, Will You Still Stay? by Avika Jugran",
+    mediumUrl: "https://avikajugran.medium.com/if-i-break-will-you-still-stay-6c965c56f11b",
+    substackUrl: "https://avikajugran.substack.com/p/if-i-break-will-you-still-stay",
   },
 
   {
@@ -576,5 +578,7 @@ export const poemsData: PoemEntry[] = [
     featured: false,
     coverImage: "https://user-cdn.hackclub-assets.com/01a2b792-c089-7d62-9d72-b9423f2614d9/isawhimagain.jpeg",
     coverAlt: "Cover image for I Saw Him Again by Avika Jugran",
+    mediumUrl: "https://avikajugran.medium.com/i-saw-him-again-in-my-dreams-f3859a3c681c",
+    substackUrl: "https://avikajugran.substack.com/p/i-saw-him-again",
   },
 ];
